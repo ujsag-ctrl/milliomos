@@ -1154,7 +1154,7 @@
         <div class="profile-grid">
           <button class="profile-card selected" id="profAdultBtn" type="button">
             <div class="profile-title">
-              <span>👩 Felnőtt</span>
+              <span>👩 Zsuzsi</span>
               <span class="profile-badge" id="adultCountBadge">Betöltés...</span>
             </div>
             <div class="profile-sub">Élő tévéműsoros gyakorlás, teljes 1–15-ös műveltségi kérdésbank.</div>
@@ -1162,7 +1162,7 @@
 
           <button class="profile-card" id="profJuniorBtn" type="button">
             <div class="profile-title">
-              <span>⚽ Junior (14 éves)</span>
+              <span>⚽ Bálint</span>
               <span class="profile-badge" id="juniorCountBadge">Betöltés...</span>
             </div>
             <div class="profile-sub">14 évesekre hangolva: rengeteg foci, gaming, sport és sulis tudás.</div>
@@ -1262,7 +1262,7 @@
       <div class="fff-top-bar">
         <div>
           <div style="font-size:0.74rem;color:var(--muted);font-weight:700;text-transform:uppercase;">⚡ Játékba kerülés (8 játékos)</div>
-          <div style="font-size:0.9rem;font-weight:800;" id="fffMetaLabel">Profil: Felnőtt</div>
+          <div style="font-size:0.9rem;font-weight:800;" id="fffMetaLabel">Profil: Zsuzsi</div>
         </div>
         <div class="fff-timer" id="fffTimer">0.00 mp</div>
       </div>
@@ -1325,7 +1325,7 @@
       ];
       const SAFE_LEVELS = [4, 9]; // 0-index: 5. és 10. kérdés
       const LETTERS = ["A", "B", "C", "D"];
-      const FRIEND_NAMES = ["Péter", "Anna", "Gábor", "Zsuzsi", "Tamás", "Eszter"];
+      const FRIEND_NAMES = ["Péter", "Anna", "Gábor", "Kata", "Tamás", "Eszter"];
       const OPPONENTS_ADULT = ["Kovács Anna", "Szabó Gábor", "Tóth Eszter", "Nagy Zoltán", "Varga Judit", "Kiss Balázs", "Horváth Dóra", "Molnár Tamás", "Németh Kata"];
       const OPPONENTS_JUNIOR = ["Bence (14)", "Máté (14)", "Lili (13)", "Dani (15)", "Ádám (14)", "Hanna (14)", "Levi (13)", "Marci (15)", "Zoli (14)"];
 
@@ -1387,9 +1387,11 @@
 
       const urlParams = new URLSearchParams(window.location.search);
       const urlProf = (urlParams.get("profil") || "").toLowerCase();
-      let currentProfile = (urlProf === "junior" || urlProf === "felnott")
-        ? (urlProf === "junior" ? "junior" : "adult")
-        : (localStorage.getItem("milliomos_profile_v2") || "adult");
+      let currentProfile = (urlProf === "junior" || urlProf === "balint" || urlProf === "bálint")
+        ? "junior"
+        : (urlProf === "felnott" || urlProf === "zsuzsi")
+          ? "adult"
+          : (localStorage.getItem("milliomos_profile_v2") || "adult");
 
       let selectedTopics = new Set();
       let soundOn = true;
@@ -1672,7 +1674,7 @@
       }
 
       function updateHeaderStatus() {
-        const label = currentProfile === "junior" ? "⚽ Junior" : "👩 Felnőtt";
+        const label = currentProfile === "junior" ? "⚽ Bálint" : "👩 Zsuzsi";
         const count = banks[currentProfile].length;
         const icon = bankSource[currentProfile] === "sheet" ? "🟢" : "📦";
         el.dbStatus.textContent = `${icon} ${label} (${count} kérdés)`;
@@ -1802,7 +1804,7 @@
         const deck = buildGameDeck(activeTopics);
         const modeText = (activeTopics && activeTopics.size > 0)
           ? `📚 ${[...activeTopics].slice(0, 2).join(", ")}${activeTopics.size > 2 ? ` +${activeTopics.size - 2}` : ""}`
-          : (currentProfile === "junior" ? "⚽ Junior – Vegyes" : "💎 Felnőtt – Vegyes");
+          : (currentProfile === "junior" ? "⚽ Bálint – Vegyes" : "💎 Zsuzsi – Vegyes");
 
         gameState = {
           deck,
@@ -2254,7 +2256,7 @@
         fffState.picks = [];
         fffState.finished = false;
 
-        el.fffMetaLabel.textContent = currentProfile === "junior" ? "⚽ Junior sorkérdés (8 fő)" : "👩 Felnőtt sorkérdés (8 fő)";
+        el.fffMetaLabel.textContent = currentProfile === "junior" ? "⚽ Bálint – sorkérdés (8 fő)" : "👩 Zsuzsi – sorkérdés (8 fő)";
         el.fffTimer.textContent = "0.00 mp";
         el.fffTopic.textContent = q.topic;
         el.fffQuestion.textContent = q.q;
@@ -2358,7 +2360,7 @@
         const namePool = [...(currentProfile === "junior" ? OPPONENTS_JUNIOR : OPPONENTS_ADULT)];
         namePool.sort(() => Math.random() - 0.5);
         const players = [
-          { name: "TE (Saját eredmény)", time: myTime, correct: myCorrect, isMe: true }
+          { name: currentProfile === "junior" ? "Bálint (TE)" : "Zsuzsi (TE)", time: myTime, correct: myCorrect, isMe: true }
         ];
 
         for (let i = 0; i < 7; i++) {
