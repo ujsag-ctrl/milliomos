@@ -10,10 +10,12 @@
     :root {
       --bg-dark: #060b24;
       --bg-mid: #0c1747;
+      --card: #0f1d5c;
       --border: #3b6ef5;
       --gold: #f5b942;
       --gold-dark: #c98a18;
       --green: #1ea85c;
+      --green-soft: rgba(30, 168, 92, 0.22);
       --red: #d9363e;
       --text: #f3f6ff;
       --muted: #9eb0e0;
@@ -35,12 +37,13 @@
       flex-direction: column;
     }
 
+    /* ================= FEJLÉC ================= */
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
-      background: rgba(6, 11, 36, 0.9);
+      padding: 10px 16px;
+      background: rgba(6, 11, 36, 0.92);
       border-bottom: 1px solid rgba(59, 110, 245, 0.35);
       gap: 8px;
       flex-shrink: 0;
@@ -51,6 +54,7 @@
       flex-direction: column;
       gap: 2px;
       min-width: 0;
+      cursor: pointer;
     }
 
     .brand {
@@ -78,9 +82,9 @@
 
     .icon-btn {
       background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.22);
       color: var(--text);
-      padding: 7px 11px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
@@ -89,16 +93,203 @@
     }
 
     .icon-btn:active { transform: scale(0.96); }
+    .hidden { display: none !important; }
 
+    /* ================= NÉZETEK ================= */
+    .view {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .view.active { display: flex; }
+
+    /* ================= KEZDŐKÉPERNYŐ ================= */
+    .home-container {
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+    }
+
+    .hero-banner {
+      text-align: center;
+      padding: 16px 14px;
+      background: linear-gradient(180deg, rgba(19, 37, 110, 0.85), rgba(11, 22, 69, 0.85));
+      border: 1.5px solid rgba(245, 185, 66, 0.45);
+      border-radius: 20px;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(1.3rem, 3.6vw, 1.8rem);
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .hero-banner p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .profile-card {
+      background: linear-gradient(180deg, #122366, #0a1440);
+      border: 2px solid rgba(59, 110, 245, 0.45);
+      border-radius: 18px;
+      padding: 14px 12px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .profile-card:hover { border-color: var(--gold); }
+
+    .profile-card.selected {
+      background: linear-gradient(180deg, #1b348f, #112163);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(245, 185, 66, 0.28);
+    }
+
+    .profile-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .profile-badge {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(245, 185, 66, 0.18);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .profile-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .mode-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .mode-card {
+      background: linear-gradient(180deg, #142878, #0c184c);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 14px;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mode-card.gold-card {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, #27398a, #101d5c);
+    }
+
+    .mode-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .mode-card-title { font-size: 1.04rem; font-weight: 800; color: #fff; }
+    .mode-card.gold-card .mode-card-title { color: var(--gold); }
+    .mode-card-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.35; }
+
+    /* Tematikus választó doboz */
+    .thematic-box {
+      background: rgba(12, 23, 71, 0.78);
+      border: 1.5px solid rgba(59, 110, 245, 0.45);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .thematic-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .topics-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .topic-chip {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1.5px solid rgba(59, 110, 245, 0.45);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.12s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .topic-chip .cnt {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .topic-chip.selected {
+      background: var(--gold);
+      border-color: #ffe299;
+      color: #0b1126;
+      font-weight: 800;
+    }
+
+    .topic-chip.selected .cnt { color: #2b2005; }
+
+    /* ================= FŐ JÁTÉK ELRENDEZÉS ================= */
     .layout {
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 290px;
+      grid-template-columns: 1fr 295px;
       max-width: 1150px;
       width: 100%;
       margin: 0 auto;
-      gap: 20px;
-      padding: 16px;
+      gap: 18px;
+      padding: 14px 16px;
       min-height: 0;
     }
 
@@ -106,7 +297,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 11px;
       min-height: 0;
     }
 
@@ -114,18 +305,139 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(15, 29, 92, 0.7);
-      border: 1px solid rgba(59, 110, 245, 0.4);
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 0.9rem;
+      background: rgba(15, 29, 92, 0.75);
+      border: 1px solid rgba(59, 110, 245, 0.42);
+      border-radius: 13px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      gap: 8px;
       flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .safe-pill {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .safe-pill.unlocked {
+      background: rgba(30, 168, 92, 0.22);
+      border-color: #3be085;
+      color: #b7ffd6;
+    }
+
+    .safe-pill.milestone-now {
+      background: rgba(245, 185, 66, 0.24);
+      border-color: var(--gold);
+      color: #ffe8a3;
+      animation: pulseGlow 1.5s infinite;
     }
 
     .status-prize {
       color: var(--gold);
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
+      white-space: nowrap;
+    }
+
+    /* ================= VIZUÁLIS 15 LÉPÉSES HALADÁSSÁV ================= */
+    .progress-track-wrap {
+      background: rgba(8, 15, 48, 0.82);
+      border: 1px solid rgba(59, 110, 245, 0.35);
+      border-radius: 12px;
+      padding: 7px 10px 6px;
+      flex-shrink: 0;
+    }
+
+    .progress-steps {
+      display: grid;
+      grid-template-columns: repeat(15, minmax(0, 1fr));
+      gap: 4px;
+      align-items: center;
+    }
+
+    .p-step {
+      position: relative;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.52);
+      transition: 0.2s;
+      user-select: none;
+    }
+
+    /* Garantált nyereménypontok (5. és 10.) + 15. főnyeremény */
+    .p-step.milestone {
+      height: 26px;
+      background: rgba(245, 185, 66, 0.15);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      color: #ffffff;
+      box-shadow: 0 0 8px rgba(245, 185, 66, 0.22);
+    }
+
+    .p-step.passed {
+      background: linear-gradient(180deg, #25bf6a, #178748);
+      border-color: #6ef0a6;
+      color: #ffffff;
+    }
+
+    .p-step.milestone.passed {
+      background: linear-gradient(180deg, #29d678, #138a49);
+      border-color: #b7ffd6;
+      box-shadow: 0 0 10px rgba(39, 194, 108, 0.5);
+    }
+
+    .p-step.current {
+      background: linear-gradient(180deg, #ffd166, #d48c10);
+      border-color: #fff3c4;
+      color: #090d1f;
+      transform: scale(1.08);
+      z-index: 2;
+      box-shadow: 0 0 12px rgba(245, 185, 66, 0.75);
+      animation: pulseGlow 1.6s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 6px rgba(245, 185, 66, 0.45); }
+      50% { box-shadow: 0 0 14px rgba(245, 185, 66, 0.95); }
+    }
+
+    .progress-legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      font-size: 0.68rem;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+
+    .progress-legend .m-tag {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .progress-legend .m-tag.reached {
+      color: #6ef0a6;
     }
 
     .lifelines {
@@ -140,8 +452,8 @@
       border: 1.5px solid var(--border);
       color: var(--text);
       border-radius: 999px;
-      padding: 10px 8px;
-      font-size: 0.86rem;
+      padding: 9px 8px;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       transition: 0.15s;
@@ -168,25 +480,30 @@
       background: linear-gradient(180deg, #13256e 0%, #0b1645 100%);
       border: 2px solid var(--border);
       border-radius: 20px;
-      padding: 22px 20px;
+      padding: 20px 18px;
       text-align: center;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-      min-height: 120px;
+      min-height: 112px;
       display: flex;
       flex-direction: column;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
 
+    .question-box.milestone-q {
+      border-color: var(--gold);
+      box-shadow: 0 0 22px rgba(245, 185, 66, 0.22);
+    }
+
     .question-inner {
       margin: auto 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .topic-tag {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 1px;
       color: var(--muted);
@@ -194,19 +511,19 @@
     }
 
     .question-text {
-      font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+      font-size: clamp(1.04rem, 2.3vw, 1.32rem);
       font-weight: 700;
-      line-height: 1.38;
+      line-height: 1.36;
     }
 
     .explanation-box {
       display: none;
       background: rgba(30, 168, 92, 0.16);
       border: 1px solid rgba(30, 168, 92, 0.6);
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 0.9rem;
-      line-height: 1.4;
+      border-radius: 13px;
+      padding: 9px 13px;
+      font-size: 0.88rem;
+      line-height: 1.38;
       color: #dfffea;
       flex-shrink: 0;
     }
@@ -216,7 +533,7 @@
     .answers-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 11px;
       flex-shrink: 0;
     }
 
@@ -227,15 +544,15 @@
       background: linear-gradient(180deg, #122366, #0a1440);
       border: 2px solid var(--border);
       color: var(--text);
-      border-radius: 16px;
-      padding: 14px 16px;
-      font-size: 1rem;
+      border-radius: 15px;
+      padding: 13px 15px;
+      font-size: 0.98rem;
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.28;
       text-align: left;
       cursor: pointer;
       transition: 0.15s;
-      min-height: 58px;
+      min-height: 56px;
     }
 
     .answer-btn:hover:not(:disabled) { border-color: var(--gold); }
@@ -274,9 +591,9 @@
     .btn-primary, .btn-secondary {
       flex: 1;
       min-width: 0;
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-radius: 14px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
       border: none;
@@ -296,12 +613,12 @@
     }
     .btn-secondary:disabled { opacity: 0.3; cursor: not-allowed; }
 
-    /* Nyereménylétra */
+    /* ================= NYEREMÉNYLÉTRA PANEL ================= */
     .ladder-panel {
       background: rgba(9, 17, 54, 0.96);
       border: 1.5px solid rgba(59, 110, 245, 0.45);
       border-radius: 18px;
-      padding: 14px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -312,11 +629,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .ladder-title {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 1px;
       color: var(--muted);
@@ -328,30 +645,234 @@
     .ladder-row {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       padding: 5px 10px;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
       font-weight: 600;
+      border: 1px solid transparent;
     }
 
-    .ladder-row.safe { color: #ffffff; font-weight: 800; }
-    .ladder-row.passed { color: var(--green); }
+    .ladder-row.safe {
+      color: #ffffff;
+      font-weight: 800;
+      background: rgba(245, 185, 66, 0.12);
+      border-color: rgba(245, 185, 66, 0.55);
+    }
+
+    .ladder-row.top-prize {
+      color: #ffe399;
+      font-weight: 800;
+      border-color: rgba(245, 185, 66, 0.35);
+    }
+
+    .ladder-row.passed { color: #5ce89b; }
+    .ladder-row.safe.passed {
+      background: rgba(30, 168, 92, 0.22);
+      border-color: #3be085;
+      color: #b7ffd6;
+    }
+
     .ladder-row.active {
       background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+      border-color: #fff3c4;
       color: #0a1026;
       font-weight: 800;
     }
 
-    /* Modalok */
+    /* ================= SORKÉRDÉS (JÁTÉKBA KERÜLÉS) ================= */
+    .fff-container {
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .fff-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 29, 92, 0.78);
+      border: 1.5px solid rgba(59, 110, 245, 0.45);
+      border-radius: 14px;
+      padding: 10px 14px;
+      gap: 10px;
+    }
+
+    .fff-timer {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fff-order-slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .fff-slot {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px dashed rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .fff-slot.filled {
+      background: rgba(245, 185, 66, 0.2);
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .fff-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .fff-opt-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(180deg, #122366, #0a1440);
+      border: 2px solid var(--border);
+      color: var(--text);
+      border-radius: 15px;
+      padding: 14px 14px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      min-height: 58px;
+    }
+
+    .fff-opt-btn .letter { color: var(--gold); font-weight: 800; }
+
+    .fff-opt-btn.picked {
+      background: linear-gradient(180deg, #f39c12, #c87408);
+      border-color: #ffe299;
+      color: #090d1f;
+    }
+
+    .fff-opt-btn.picked .letter { color: #090d1f; }
+
+    .fff-rank-badge {
+      margin-left: auto;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #090d1f;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.86rem;
+      flex-shrink: 0;
+    }
+
+    .fff-countdown {
+      text-align: center;
+      padding: 20px;
+      background: rgba(15, 29, 92, 0.72);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+    }
+
+    .fff-countdown-num {
+      font-size: 3.4rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .fff-result-card {
+      background: rgba(12, 23, 71, 0.92);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fff-solution-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .fff-sol-row {
+      background: rgba(30, 168, 92, 0.15);
+      border: 1px solid rgba(30, 168, 92, 0.5);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.88rem;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .fff-sol-num {
+      background: var(--green);
+      color: #fff;
+      font-weight: 800;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .fff-board {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .fff-board-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.86rem;
+      gap: 8px;
+    }
+
+    .fff-board-row.me {
+      border: 1.5px solid var(--gold);
+      background: rgba(245, 185, 66, 0.16);
+      font-weight: 800;
+    }
+
+    .fff-board-row.winner {
+      background: rgba(30, 168, 92, 0.25);
+      border: 1.5px solid #3be085;
+    }
+
+    /* ================= MODALOK ================= */
     .modal-backdrop {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100%; height: 100%;
       background: rgba(3, 6, 20, 0.86);
       display: none;
       align-items: center;
@@ -417,11 +938,7 @@
       line-height: 1.35;
     }
 
-    .phone-preview-q {
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
+    .phone-preview-q { font-weight: 700; color: #ffffff; margin-bottom: 6px; }
 
     .phone-preview-opts {
       display: grid;
@@ -497,95 +1014,100 @@
 
     /* ================= MOBIL OPTIMALIZÁLÁS ================= */
     @media (max-width: 860px) {
-      header { padding: 7px 10px; }
-      .brand { font-size: 0.86rem; }
-      .db-status { font-size: 0.66rem; max-width: 165px; }
-      .icon-btn { padding: 5px 8px; font-size: 0.74rem; }
+      header { padding: 6px 10px; }
+      .brand { font-size: 0.85rem; }
+      .db-status { font-size: 0.65rem; max-width: 150px; }
+      .icon-btn { padding: 5px 8px; font-size: 0.72rem; }
+
+      .profile-grid, .mode-cards, .fff-options { grid-template-columns: 1fr; }
 
       .layout {
         display: flex;
         flex-direction: column;
-        padding: 7px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+        padding: 6px 9px calc(7px + env(safe-area-inset-bottom, 0px));
         gap: 0;
       }
 
       .main-stage {
         flex: 1;
-        gap: 7px;
+        gap: 5px;
         justify-content: space-between;
       }
 
       .status-strip {
-        padding: 6px 10px;
-        font-size: 0.8rem;
+        padding: 5px 9px;
+        font-size: 0.78rem;
         border-radius: 10px;
       }
 
-      .status-prize { font-size: 0.92rem; }
-      .lifelines { gap: 6px; }
+      .safe-pill { font-size: 0.68rem; padding: 2px 7px; }
+      .status-prize { font-size: 0.88rem; }
+
+      .progress-track-wrap { padding: 5px 6px 4px; border-radius: 10px; }
+      .progress-steps { gap: 2px; }
+      .p-step { height: 18px; font-size: 0.58rem; border-radius: 4px; }
+      .p-step.milestone { height: 21px; font-size: 0.6rem; }
+      .progress-legend { font-size: 0.62rem; margin-top: 3px; }
+
+      .lifelines { gap: 5px; }
 
       .lifeline-btn {
-        flex-direction: column;
-        gap: 1px;
+        flex-direction: row;
+        gap: 4px;
         padding: 6px 4px;
-        border-radius: 12px;
-        font-size: 0.75rem;
-        line-height: 1.15;
+        border-radius: 11px;
+        font-size: 0.74rem;
+        line-height: 1.1;
       }
-
-      .ll-icon { font-size: 0.95rem; }
 
       .question-box {
-        padding: 10px 12px;
+        padding: 9px 11px;
         min-height: 0;
         flex: 1 1 auto;
-        max-height: 28dvh;
-        border-radius: 14px;
+        max-height: 24dvh;
+        border-radius: 13px;
       }
 
-      .question-inner { gap: 4px; }
-      .topic-tag { font-size: 0.66rem; }
+      .question-inner { gap: 3px; }
+      .topic-tag { font-size: 0.64rem; }
       .question-text {
-        font-size: clamp(0.88rem, 3.6vw, 1.06rem);
-        line-height: 1.28;
+        font-size: clamp(0.86rem, 3.5vw, 1.02rem);
+        line-height: 1.25;
       }
 
       .explanation-box {
-        padding: 7px 10px;
-        font-size: 0.78rem;
-        line-height: 1.28;
-        border-radius: 10px;
+        padding: 6px 9px;
+        font-size: 0.76rem;
+        line-height: 1.24;
+        border-radius: 9px;
       }
 
       .answers-grid {
         grid-template-columns: 1fr;
-        gap: 6px;
+        gap: 5px;
       }
 
       .answer-btn {
-        min-height: 44px;
-        padding: 8px 11px;
-        font-size: 0.88rem;
-        line-height: 1.22;
-        border-radius: 12px;
-        gap: 8px;
+        min-height: 41px;
+        padding: 7px 10px;
+        font-size: 0.86rem;
+        line-height: 1.2;
+        border-radius: 11px;
+        gap: 7px;
       }
 
-      .controls-bar { gap: 8px; }
+      .controls-bar { gap: 7px; }
 
       .btn-primary, .btn-secondary {
-        padding: 11px 10px;
-        font-size: 0.9rem;
-        border-radius: 12px;
+        padding: 10px 10px;
+        font-size: 0.88rem;
+        border-radius: 11px;
       }
 
       .ladder-panel {
         display: none;
         position: fixed;
-        top: 56px;
-        left: 10px;
-        right: 10px;
-        bottom: 10px;
+        top: 52px; left: 10px; right: 10px; bottom: 10px;
         z-index: 5000;
         overflow-y: auto;
         justify-content: flex-start;
@@ -597,130 +1119,325 @@
     }
 
     @media (max-width: 860px) and (max-height: 700px) {
-      .main-stage { gap: 5px; }
-      .question-box { padding: 8px 10px; max-height: 25dvh; }
-      .question-text { font-size: 0.86rem; line-height: 1.24; }
-      .answers-grid { gap: 5px; }
-      .answer-btn { min-height: 39px; padding: 6px 10px; font-size: 0.84rem; }
-      .btn-primary, .btn-secondary { padding: 9px 10px; font-size: 0.86rem; }
-      .lifeline-btn { padding: 5px 2px; font-size: 0.7rem; }
+      .main-stage { gap: 4px; }
+      .question-box { padding: 7px 9px; max-height: 21dvh; }
+      .question-text { font-size: 0.83rem; }
+      .answer-btn { min-height: 36px; padding: 5px 9px; font-size: 0.82rem; }
+      .btn-primary, .btn-secondary { padding: 8px 9px; font-size: 0.84rem; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand-wrap">
+    <div class="brand-wrap" id="brandHomeBtn" title="Vissza a főképernyőre">
       <div class="brand">💎 MILLIOMOS</div>
-      <div class="db-status" id="dbStatus">Kérdések betöltése...</div>
+      <div class="db-status" id="dbStatus">Betöltés...</div>
     </div>
     <div class="header-actions">
+      <button class="icon-btn hidden" id="homeNavBtn">🏠 Menü</button>
       <button class="icon-btn" id="soundBtn">🔊</button>
-      <button class="icon-btn mobile-only" id="ladderToggleBtn">📊 Létra</button>
-      <button class="icon-btn" id="restartTopBtn">🔄 Új</button>
+      <button class="icon-btn mobile-only hidden" id="ladderToggleBtn">📊 Létra</button>
+      <button class="icon-btn hidden" id="restartTopBtn">🔄 Új</button>
     </div>
   </header>
 
-  <main class="layout">
-    <section class="main-stage">
-      <div class="status-strip">
-        <span id="levelLabel">1. kérdés / 15</span>
-        <span class="status-prize" id="currentPrizeLabel">20 000 Ft</span>
+  <!-- ==================== 1. KEZDŐKÉPERNYŐ ==================== -->
+  <section class="view active" id="homeView">
+    <div class="home-container">
+      <div class="hero-banner">
+        <h1>💎 Legyen Ön is milliomos!</h1>
+        <p>Válassz játékost, témakört vagy gyakorold a székbe jutást nyolcadmagaddal</p>
       </div>
 
-      <div class="lifelines">
-        <button class="lifeline-btn" id="llFifty">
-          <span class="ll-icon">⚖️</span><span>50:50</span>
-        </button>
-        <button class="lifeline-btn" id="llAudience">
-          <span class="ll-icon">👥</span><span>Közönség</span>
-        </button>
-        <button class="lifeline-btn" id="llPhone">
-          <span class="ll-icon">📞</span><span>Telefon</span>
-        </button>
-      </div>
+      <div>
+        <div class="section-label">1. Ki játszik most?</div>
+        <div class="profile-grid">
+          <button class="profile-card selected" id="profAdultBtn" type="button">
+            <div class="profile-title">
+              <span>👩 Felnőtt</span>
+              <span class="profile-badge" id="adultCountBadge">Betöltés...</span>
+            </div>
+            <div class="profile-sub">Élő tévéműsoros gyakorlás, teljes 1–15-ös műveltségi kérdésbank.</div>
+          </button>
 
-      <div class="question-box">
-        <div class="question-inner">
-          <div class="topic-tag" id="topicLabel">Általános</div>
-          <div class="question-text" id="questionText">Kérdésbank betöltése...</div>
+          <button class="profile-card" id="profJuniorBtn" type="button">
+            <div class="profile-title">
+              <span>⚽ Junior (14 éves)</span>
+              <span class="profile-badge" id="juniorCountBadge">Betöltés...</span>
+            </div>
+            <div class="profile-sub">14 évesekre hangolva: rengeteg foci, gaming, sport és sulis tudás.</div>
+          </button>
         </div>
       </div>
 
-      <div class="explanation-box" id="explanationBox"></div>
+      <div>
+        <div class="section-label">2. Játékmód kiválasztása</div>
+        <div class="mode-cards">
+          <button class="mode-card gold-card" id="startFullBtn" type="button">
+            <div class="mode-card-title">💎 Teljes játék (15 kérdés)</div>
+            <div class="mode-card-desc">Vegyes témakörök, 1-től 15. szintig, garantált pontokkal és 3 segítséggel.</div>
+          </button>
 
-      <div class="answers-grid" id="answersGrid"></div>
-
-      <div class="controls-bar">
-        <button class="btn-secondary" id="walkBtn" disabled>🛑 Megállok</button>
-        <button class="btn-primary" id="confirmBtn" disabled>Megjelöljük!</button>
+          <button class="mode-card" id="startFffBtn" type="button">
+            <div class="mode-card-title">⚡ Játékba kerülés (8 fővel)</div>
+            <div class="mode-card-desc">Gyorsasági sorkérdés stopperrel, 7 szimulált ellenféllel a székbe jutásért!</div>
+          </button>
+        </div>
       </div>
-    </section>
 
-    <aside class="ladder-panel" id="ladderPanel">
-      <div class="ladder-header">
-        <div class="ladder-title">Nyereménylétra</div>
-        <button class="icon-btn mobile-only" id="ladderCloseBtn">✕</button>
+      <div class="thematic-box">
+        <div class="thematic-header">
+          <div class="section-label" style="margin-bottom:0;">📚 Tematikus gyakorlás (válassz 1 vagy több témát!)</div>
+          <button class="icon-btn" id="clearTopicsBtn" type="button">Kijelölés törlése</button>
+        </div>
+        <div class="topics-wrap" id="topicsWrap">Betöltés...</div>
+        <button class="btn-primary" id="startThematicBtn" type="button" disabled>
+          Tematikus játék indítása
+        </button>
       </div>
-      <div id="ladderList"></div>
-    </aside>
-  </main>
+    </div>
+  </section>
 
+  <!-- ==================== 2. MILLIOMOS JÁTÉK ==================== -->
+  <section class="view" id="gameView">
+    <main class="layout">
+      <section class="main-stage">
+        <div class="status-strip">
+          <div class="status-left">
+            <span id="levelLabel">1. kérdés / 15</span>
+            <span class="safe-pill" id="safeStatusPill">🛡️ Biztos: 0 Ft</span>
+          </div>
+          <span class="status-prize" id="currentPrizeLabel">20 000 Ft</span>
+        </div>
+
+        <!-- Vizuális 15 lépéses haladássáv garantált pontokkal -->
+        <div class="progress-track-wrap">
+          <div class="progress-steps" id="progressSteps"></div>
+          <div class="progress-legend">
+            <span id="modeBadgeText">Vegyes játék</span>
+            <span>
+              <span class="m-tag" id="m5Tag">5. 🛡️250e</span> ·
+              <span class="m-tag" id="m10Tag">10. 🛡️2M</span> ·
+              <span class="m-tag" id="m15Tag">15. 🏆50M</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="lifelines">
+          <button class="lifeline-btn" id="llFifty">⚖️ 50:50</button>
+          <button class="lifeline-btn" id="llAudience">👥 Közönség</button>
+          <button class="lifeline-btn" id="llPhone">📞 Telefon</button>
+        </div>
+
+        <div class="question-box" id="questionBox">
+          <div class="question-inner">
+            <div class="topic-tag" id="topicLabel">Általános</div>
+            <div class="question-text" id="questionText">Betöltés...</div>
+          </div>
+        </div>
+
+        <div class="explanation-box" id="explanationBox"></div>
+
+        <div class="answers-grid" id="answersGrid"></div>
+
+        <div class="controls-bar">
+          <button class="btn-secondary" id="walkBtn" disabled>🛑 Megállok</button>
+          <button class="btn-primary" id="confirmBtn" disabled>Megjelöljük!</button>
+        </div>
+      </section>
+
+      <aside class="ladder-panel" id="ladderPanel">
+        <div class="ladder-header">
+          <div class="ladder-title">Nyereménylétra</div>
+          <button class="icon-btn mobile-only" id="ladderCloseBtn">✕</button>
+        </div>
+        <div id="ladderList"></div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ==================== 3. SORKÉRDÉS (JÁTÉKBA KERÜLÉS) ==================== -->
+  <section class="view" id="fffView">
+    <div class="fff-container">
+      <div class="fff-top-bar">
+        <div>
+          <div style="font-size:0.74rem;color:var(--muted);font-weight:700;text-transform:uppercase;">⚡ Játékba kerülés (8 játékos)</div>
+          <div style="font-size:0.9rem;font-weight:800;" id="fffMetaLabel">Profil: Felnőtt</div>
+        </div>
+        <div class="fff-timer" id="fffTimer">0.00 mp</div>
+      </div>
+
+      <div class="question-box" style="min-height:95px;">
+        <div class="question-inner">
+          <div class="topic-tag" id="fffTopic">Sorkérdés</div>
+          <div class="question-text" id="fffQuestion">Feladat betöltése...</div>
+        </div>
+      </div>
+
+      <div id="fffCountdownBox" class="fff-countdown hidden">
+        <div style="font-size:0.9rem;color:var(--muted);margin-bottom:4px;">Olvasd el a kérdést! Indulás:</div>
+        <div class="fff-countdown-num" id="fffCountdownNum">3</div>
+      </div>
+
+      <div id="fffPlayArea" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="fff-order-slots" id="fffSlots"></div>
+        <div class="fff-options" id="fffOptions"></div>
+        <div class="controls-bar">
+          <button class="btn-secondary" id="fffResetPickBtn" type="button">↩ Sorrend törlése</button>
+          <button class="btn-primary" id="fffSubmitBtn" type="button" disabled>✔ Rögzítés!</button>
+        </div>
+      </div>
+
+      <div id="fffResultArea" class="fff-result-card hidden"></div>
+    </div>
+  </section>
+
+  <!-- Modal -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal-card" id="modalContent"></div>
   </div>
 
   <script>
     (function () {
-      const SHEET_URLS = [
-        "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDBH3zdjA9NE2KBtDXNVf_EA-MrsQPzH0kCmd7B0Fmn8zQrcdnTDQkgPXGMeAxls7vwhBu-fUCYoho/pub?gid=0&single=true&output=csv",
-        "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDBH3zdjA9NE2KBtDXNVf_EA-MrsQPzH0kCmd7B0Fmn8zQrcdnTDQkgPXGMeAxls7vwhBu-fUCYoho/pub?output=csv"
-      ];
+      // =========================================================================
+      // GOOGLE TÁBLÁZAT MUNKALAPOK LINKJEI
+      // 1. A Felnőtt link már be van állítva!
+      // 2. Ha létrehoztad a "Junior" és "Sorkérdések" füleket a Google Táblázatban,
+      //    csak másold be a közzétett CSV linkjeiket az alábbi két sor idézőjelei közé!
+      // =========================================================================
+      const SHEET_CONFIG = {
+        adult: [
+          "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDBH3zdjA9NE2KBtDXNVf_EA-MrsQPzH0kCmd7B0Fmn8zQrcdnTDQkgPXGMeAxls7vwhBu-fUCYoho/pub?gid=0&single=true&output=csv",
+          "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDBH3zdjA9NE2KBtDXNVf_EA-MrsQPzH0kCmd7B0Fmn8zQrcdnTDQkgPXGMeAxls7vwhBu-fUCYoho/pub?output=csv"
+        ],
+        junior: [
+          "" // <-- IDE MÁSOLD A JUNIOR MUNKALAP CSV LINKJÉT
+        ],
+        sorkerdes: [
+          "" // <-- IDE MÁSOLD A SORKÉRDÉSEK MUNKALAP CSV LINKJÉT
+        ]
+      };
 
       const PRIZES = [
         "20 000 Ft", "50 000 Ft", "100 000 Ft", "200 000 Ft", "250 000 Ft",
         "500 000 Ft", "750 000 Ft", "1 000 000 Ft", "1 500 000 Ft", "2 000 000 Ft",
         "5 000 000 Ft", "10 000 000 Ft", "15 000 000 Ft", "25 000 000 Ft", "50 000 000 Ft"
       ];
-      const SAFE_LEVELS = [4, 9];
+      const SAFE_LEVELS = [4, 9]; // 0-index: 5. és 10. kérdés
       const LETTERS = ["A", "B", "C", "D"];
       const FRIEND_NAMES = ["Péter", "Anna", "Gábor", "Zsuzsi", "Tamás", "Eszter"];
+      const OPPONENTS_ADULT = ["Kovács Anna", "Szabó Gábor", "Tóth Eszter", "Nagy Zoltán", "Varga Judit", "Kiss Balázs", "Horváth Dóra", "Molnár Tamás", "Németh Kata"];
+      const OPPONENTS_JUNIOR = ["Bence (14)", "Máté (14)", "Lili (13)", "Dani (15)", "Ádám (14)", "Hanna (14)", "Levi (13)", "Marci (15)", "Zoli (14)"];
 
-      const FALLBACK_QUESTIONS = [
-        { id: "fb1", level: 1, topic: "Földrajz", q: "Melyik folyó szeli ketté Budapestet?", a: ["Tisza", "Duna", "Dráva", "Rába"], c: 1, exp: "A Duna választja el Budát és Pestet." },
-        { id: "fb2", level: 2, topic: "Irodalom", q: "Ki írta A Pál utcai fiúk című regényt?", a: ["Móricz Zsigmond", "Molnár Ferenc", "Gárdonyi Géza", "Jókai Mór"], c: 1, exp: "Molnár Ferenc 1906-ban publikálta ifjúsági regényét." },
-        { id: "fb3", level: 3, topic: "Csillagászat", q: "Melyik bolygót nevezik „vörös bolygónak”?", a: ["Vénusz", "Merkúr", "Mars", "Jupiter"], c: 2, exp: "A felszínét borító vas-oxid adja a vöröses árnyalatot." },
-        { id: "fb4", level: 4, topic: "Kémia", q: "Melyik kémiai elem vegyjele az Au?", a: ["Ezüst", "Alumínium", "Arany", "Argon"], c: 2, exp: "A latin aurum szóból ered." },
-        { id: "fb5", level: 5, topic: "Történelem", q: "Melyik évben zajlott a mohácsi csata?", a: ["1456", "1526", "1552", "1686"], c: 1, exp: "1526. augusztus 29-én vívták a döntő ütközetet." },
-        { id: "fb6", level: 6, topic: "Földrajz", q: "Melyik kontinensen található az Atacama-sivatag?", a: ["Afrika", "Ausztrália", "Dél-Amerika", "Ázsia"], c: 2, exp: "Chile északi részén húzódik, a Föld egyik legszárazabb vidéke." },
-        { id: "fb7", level: 7, topic: "Művészet", q: "Ki festette a Magányos cédrus című alkotást?", a: ["Munkácsy Mihály", "Szinyei Merse Pál", "Csontváry Kosztka Tivadar", "Rippl-Rónai József"], c: 2, exp: "Csontváry 1907-ben, libanoni útja után festette." },
-        { id: "fb8", level: 8, topic: "Sport", q: "Melyik magyar úszó nyert 5 olimpiai aranyérmet?", a: ["Hosszú Katinka", "Egerszegi Krisztina", "Darnyi Tamás", "Cseh László"], c: 1, exp: "Szöulban, Barcelonában és Atlantában összesen 5 aranyat szerzett." },
-        { id: "fb9", level: 9, topic: "Földrajz", q: "Mi Ausztrália fővárosa?", a: ["Sydney", "Melbourne", "Canberra", "Brisbane"], c: 2, exp: "1908-ban kompromisszumként jelölték ki Sydney és Melbourne között." },
-        { id: "fb10", level: 10, topic: "Történelem", q: "Melyik évben lépett ember először a Holdra?", a: ["1965", "1969", "1971", "1973"], c: 1, exp: "1969. július 20-án, az Apollo–11 küldetés során." },
-        { id: "fb11", level: 11, topic: "Zene", q: "Melyik operát szerezte Erkel Ferenc?", a: ["A kékszakállú herceg vára", "Háry János", "Bánk bán", "János vitéz"], c: 2, exp: "A Bánk bánt 1861-ben mutatták be a Nemzeti Színházban." },
-        { id: "fb12", level: 12, topic: "Földrajz", q: "Melyik skandináv ország zászlajában NEM szerepel a piros szín?", a: ["Svédország", "Norvégia", "Dánia", "Izland"], c: 0, exp: "A svéd zászló kék alapon sárga skandináv keresztet ábrázol." },
-        { id: "fb13", level: 13, topic: "Tudomány", q: "Melyik magyar tudós kapott 1937-ben orvosi-élettani Nobel-díjat?", a: ["Békésy György", "Szent-Györgyi Albert", "Gábor Dénes", "Karikó Katalin"], c: 1, exp: "A C-vitaminnal és a biológiai égéssel kapcsolatos felfedezéseiért." },
-        { id: "fb14", level: 14, topic: "Történelem", q: "Melyik afrikai ország őrizte meg függetlenségét a gyarmatosítás során (a rövid olasz megszállást kivéve)?", a: ["Kenya", "Nigéria", "Etiópia", "Szenegál"], c: 2, exp: "Az 1896-os aduai csatában legyőzték az olasz sereget." },
-        { id: "fb15", level: 15, topic: "Csillagászat", q: "Melyik csillagkép legfényesebb csillaga a Rigel?", a: ["Nagy Medve", "Orion", "Skorpió", "Hattyú"], c: 1, exp: "A Rigel az Orion csillagkép kék szuperóriása." }
+      // Beépített vésztartalékok (azonnali próbához is!)
+      const FALLBACK_ADULT = [
+        { id: "fa1", level: 1, topic: "Földrajz", q: "Melyik folyó szeli ketté Budapestet?", a: ["Tisza", "Duna", "Dráva", "Rába"], c: 1, exp: "A Duna választja el Budát és Pestet." },
+        { id: "fa2", level: 2, topic: "Irodalom", q: "Ki írta A Pál utcai fiúk című regényt?", a: ["Móricz Zsigmond", "Molnár Ferenc", "Gárdonyi Géza", "Jókai Mór"], c: 1, exp: "Molnár Ferenc 1906-ban publikálta ifjúsági regényét." },
+        { id: "fa3", level: 3, topic: "Csillagászat", q: "Melyik bolygót nevezik „vörös bolygónak”?", a: ["Vénusz", "Merkúr", "Mars", "Jupiter"], c: 2, exp: "A felszínét borító vas-oxid adja a vöröses árnyalatot." },
+        { id: "fa4", level: 4, topic: "Kémia", q: "Melyik kémiai elem vegyjele az Au?", a: ["Ezüst", "Alumínium", "Arany", "Argon"], c: 2, exp: "A latin aurum szóból ered." },
+        { id: "fa5", level: 5, topic: "Történelem", q: "Melyik évben zajlott a mohácsi csata?", a: ["1456", "1526", "1552", "1686"], c: 1, exp: "1526. augusztus 29-én vívták a döntő ütközetet." },
+        { id: "fa6", level: 6, topic: "Földrajz", q: "Melyik kontinensen található az Atacama-sivatag?", a: ["Afrika", "Ausztrália", "Dél-Amerika", "Ázsia"], c: 2, exp: "Chile északi részén húzódik, a Föld egyik legszárazabb vidéke." },
+        { id: "fa7", level: 7, topic: "Művészet", q: "Ki festette a Magányos cédrus című alkotást?", a: ["Munkácsy Mihály", "Szinyei Merse Pál", "Csontváry Kosztka Tivadar", "Rippl-Rónai József"], c: 2, exp: "Csontváry 1907-ben festette." },
+        { id: "fa8", level: 8, topic: "Sport", q: "Melyik magyar úszó nyert 5 olimpiai aranyérmet?", a: ["Hosszú Katinka", "Egerszegi Krisztina", "Darnyi Tamás", "Cseh László"], c: 1, exp: "Összesen 5 aranyat szerzett 1988, 1992 és 1996-ban." },
+        { id: "fa9", level: 9, topic: "Földrajz", q: "Mi Ausztrália fővárosa?", a: ["Sydney", "Melbourne", "Canberra", "Brisbane"], c: 2, exp: "1908-ban kompromisszumként jelölték ki." },
+        { id: "fa10", level: 10, topic: "Történelem", q: "Melyik évben lépett ember először a Holdra?", a: ["1965", "1969", "1971", "1973"], c: 1, exp: "1969. július 20-án, az Apollo–11 küldetés során." },
+        { id: "fa11", level: 11, topic: "Zene", q: "Melyik operát szerezte Erkel Ferenc?", a: ["A kékszakállú herceg vára", "Háry János", "Bánk bán", "János vitéz"], c: 2, exp: "A Bánk bánt 1861-ben mutatták be." },
+        { id: "fa12", level: 12, topic: "Földrajz", q: "Melyik skandináv ország zászlajában NEM szerepel a piros szín?", a: ["Svédország", "Norvégia", "Dánia", "Izland"], c: 0, exp: "A svéd zászló kék alapon sárga keresztet ábrázol." },
+        { id: "fa13", level: 13, topic: "Tudomány", q: "Melyik magyar tudós kapott 1937-ben orvosi Nobel-díjat?", a: ["Békésy György", "Szent-Györgyi Albert", "Gábor Dénes", "Karikó Katalin"], c: 1, exp: "A C-vitaminnal kapcsolatos felfedezéseiért." },
+        { id: "fa14", level: 14, topic: "Történelem", q: "Melyik afrikai ország őrizte meg függetlenségét a gyarmatosítás során?", a: ["Kenya", "Nigéria", "Etiópia", "Szenegál"], c: 2, exp: "Az 1896-os aduai csatában legyőzték az olasz sereget." },
+        { id: "fa15", level: 15, topic: "Csillagászat", q: "Melyik csillagkép legfényesebb csillaga a Rigel?", a: ["Nagy Medve", "Orion", "Skorpió", "Hattyú"], c: 1, exp: "A Rigel az Orion csillagkép kék szuperóriása." }
       ];
 
-      let questionBank = [...FALLBACK_QUESTIONS];
-      let seenIds = new Set();
-      try {
-        const saved = JSON.parse(localStorage.getItem("milliomos_seen_v1") || "[]");
-        if (Array.isArray(saved)) seenIds = new Set(saved);
-      } catch (e) {}
+      const FALLBACK_JUNIOR = [
+        { id: "fj1", level: 1, topic: "Foci", q: "Hány játékos kezd egy labdarúgócsapatban a pályán a kezdősípszókor?", a: ["9", "10", "11", "12"], c: 2, exp: "1 kapus és 10 mezőnyjátékos alkotja a csapatot." },
+        { id: "fj2", level: 2, topic: "Foci", q: "Melyik angliai sztárcsapatban játszik Szoboszlai Dominik 2023 óta?", a: ["Arsenal", "Liverpool", "Chelsea", "Manchester United"], c: 1, exp: "Szoboszlai Dominik a Liverpool 8-as mezét viseli." },
+        { id: "fj3", level: 3, topic: "Film & Gaming", q: "Melyik népszerű videójáték alapja a kockákból álló, építhető világ?", a: ["Fortnite", "Minecraft", "Roblox", "Valorant"], c: 1, exp: "A Minecraft minden idők egyik legnagyobb példányszámú játéka." },
+        { id: "fj4", level: 4, topic: "Foci", q: "Melyik ország válogatottja nyerte meg a 2024-es foci Eb-t?", a: ["Anglia", "Spanyolország", "Franciaország", "Németország"], c: 1, exp: "Spanyolország 2–1-re győzte le Angliát a berlini döntőben." },
+        { id: "fj5", level: 5, topic: "Foci", q: "Melyik klubcsapat nyerte a legtöbb Bajnokok Ligája (BEK) trófeát?", a: ["AC Milan", "Real Madrid", "Bayern München", "Liverpool"], c: 1, exp: "A Real Madrid 15 győzelemmel vezeti a listát." },
+        { id: "fj6", level: 6, topic: "Foci", q: "Melyik évben győzte le az Aranycsapat Angliát 6:3-ra Londonban?", a: ["1950", "1953", "1956", "1958"], c: 1, exp: "1953. november 25-én a Wembleyben zajlott az Évszázad mérkőzése." },
+        { id: "fj7", level: 7, topic: "Foci", q: "Ki az egyetlen magyar labdarúgó, aki elnyerte az Aranylabdát (1967)?", a: ["Puskás Ferenc", "Albert Flórián", "Kocsis Sándor", "Nyilasi Tibor"], c: 1, exp: "A Fradi legendája, Albert Flórián 1967-ben lett aranylabdás." },
+        { id: "fj8", level: 8, topic: "Foci", q: "Melyik stadionban játszik hazai pályán a Real Madrid?", a: ["Camp Nou", "Santiago Bernabéu", "Anfield", "San Siro"], c: 1, exp: "A madridi stadion a klub egykori legendás elnökéről kapta nevét." },
+        { id: "fj9", level: 9, topic: "Tudomány", q: "Melyik az egyetlen fém, amely szobahőmérsékleten folyékony?", a: ["Ólom", "Higany", "Réz", "Alumínium"], c: 1, exp: "A higany (Hg) olvadáspontja –38,8 °C." },
+        { id: "fj10", level: 10, topic: "Foci", q: "Ki az UEFA Bajnokok Ligája történetének eddigi legeredményesebb góllövője (140 gól)?", a: ["Lionel Messi", "Cristiano Ronaldo", "Robert Lewandowski", "Karim Benzema"], c: 1, exp: "Cristiano Ronaldo 140 góllal vezeti a BL örökranglistáját." },
+        { id: "fj11", level: 11, topic: "Foci", q: "Ki a labdarúgó-világbajnokságok történetének gólrekordere (16 gól)?", a: ["Pelé", "Miroslav Klose", "Ronaldo Nazário", "Gerd Müller"], c: 1, exp: "Miroslav Klose négy vb-n összesen 16 gólt szerzett." },
+        { id: "fj12", level: 12, topic: "Foci", q: "Melyik magyar klubcsapat jutott el 1985-ben az UEFA-kupa döntőjéig?", a: ["Ferencváros", "Videoton (Fehérvár)", "Újpest", "Honvéd"], c: 1, exp: "A Videoton a visszavágón 1–0-ra legyőzte a Real Madridot a Bernabéuban!" },
+        { id: "fj13", level: 13, topic: "Foci", q: "Melyik spanyol klub nyerte a legtöbb Európa-liga (UEFA-kupa) trófeát (7 db)?", a: ["Atlético Madrid", "Sevilla FC", "Villarreal", "Valencia"], c: 1, exp: "A Sevilla hét döntőből hetet nyert meg 2006 és 2023 között." },
+        { id: "fj14", level: 14, topic: "Foci", q: "Ki lőtte a legtöbb gólt egyetlen focivébén (13 gól, 1958)?", a: ["Kocsis Sándor", "Just Fontaine", "Pelé", "Gerd Müller"], c: 1, exp: "A francia Just Fontaine 6 meccsen 13 gólt szerzett Svédországban." },
+        { id: "fj15", level: 15, topic: "Foci", q: "Ki az egyetlen focista, aki három különböző klubbal is nyert Bajnokok Ligáját?", a: ["Cristiano Ronaldo", "Clarence Seedorf", "Toni Kroos", "Samuel Eto'o"], c: 1, exp: "Seedorf az Ajaxszal (1995), a Real Madriddal (1998) és az AC Milannal (2003, 2007) nyert BL-t." }
+      ];
 
+      const FALLBACK_FFF = [
+        { kor: "Felnőtt", topic: "Történelem", q: "Állítsa időrendi sorrendbe a magyar történelem eseményeit a legkorábbitól kezdve!", a: ["Mohácsi csata", "Honfoglalás", "Kiegyezés", "Tatárjárás"], order: "BADC", exp: "Honfoglalás (895–896), tatárjárás (1241), mohácsi csata (1526), kiegyezés (1867)." },
+        { kor: "Felnőtt", topic: "Földrajz", q: "Állítsa sorrendbe a Duna menti fővárosokat a folyásirány mentén (forrástól a torkolat felé)!", a: ["Budapest", "Bécs", "Belgrád", "Pozsony"], order: "BDAC", exp: "Bécs → Pozsony → Budapest → Belgrád." },
+        { kor: "Felnőtt", topic: "Tudomány", q: "Állítsa sorrendbe a Naprendszer belső bolygóit a Naptól való távolságuk szerint!", a: ["Mars", "Vénusz", "Merkúr", "Föld"], order: "CBDA", exp: "Merkúr → Vénusz → Föld → Mars." },
+        { kor: "Felnőtt", topic: "Földrajz", q: "Állítsa sorrendbe a budapesti Duna-hidakat északról dél felé haladva!", a: ["Széchenyi lánchíd", "Árpád híd", "Szabadság híd", "Margit híd"], order: "BDAC", exp: "Árpád híd → Margit híd → Lánchíd → Szabadság híd." },
+        { kor: "Junior", topic: "Foci", q: "Állítsa időrendbe a 2010 és 2022 közötti labdarúgó-világbajnokságok győzteseit!", a: ["Franciaország", "Spanyolország", "Argentína", "Németország"], order: "BDAC", exp: "2010 Spanyolország, 2014 Németország, 2018 Franciaország, 2022 Argentína." },
+        { kor: "Junior", topic: "Foci", q: "Állítsa időrendbe Szoboszlai Dominik felnőtt profi klubjait!", a: ["RB Leipzig", "FC Liefering", "Liverpool FC", "Red Bull Salzburg"], order: "BDAC", exp: "Liefering → RB Salzburg → RB Leipzig → Liverpool FC." },
+        { kor: "Junior", topic: "Foci", q: "Állítsa növekvő sorrendbe a játékosokat megnyert Aranylabdáik száma szerint!", a: ["Lionel Messi", "Luka Modrić", "Cristiano Ronaldo", "Johan Cruyff"], order: "BDCA", exp: "Modrić (1) → Cruyff (3) → Ronaldo (5) → Messi (8)." },
+        { kor: "Junior", topic: "Film & Gaming", q: "Állítsa megjelenésük sorrendjébe a Sony PlayStation konzolokat!", a: ["PlayStation 4", "PlayStation 1", "PlayStation 5", "PlayStation 2"], order: "BDAC", exp: "PS1 (1994) → PS2 (2000) → PS4 (2013) → PS5 (2020)." }
+      ];
+
+      // Állapotok és adatok
+      const banks = {
+        adult: [...FALLBACK_ADULT],
+        junior: [...FALLBACK_JUNIOR],
+        sorkerdes: [...FALLBACK_FFF]
+      };
+      const bankSource = { adult: "fallback", junior: "fallback", sorkerdes: "fallback" };
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlProf = (urlParams.get("profil") || "").toLowerCase();
+      let currentProfile = (urlProf === "junior" || urlProf === "felnott")
+        ? (urlProf === "junior" ? "junior" : "adult")
+        : (localStorage.getItem("milliomos_profile_v2") || "adult");
+
+      let selectedTopics = new Set();
       let soundOn = true;
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       let audioCtx = null;
-      let state = {};
+
+      let gameState = {};
       let phoneTimerId = null;
       let phoneAdviceTimeoutId = null;
 
+      // Sorkérdés állapot
+      let fffState = {
+        current: null,
+        picks: [],
+        startTime: 0,
+        rafId: null,
+        countdownId: null,
+        finished: false,
+        usedIdx: new Set()
+      };
+
       const el = {
         dbStatus: document.getElementById("dbStatus"),
+        homeNavBtn: document.getElementById("homeNavBtn"),
+        soundBtn: document.getElementById("soundBtn"),
+        ladderToggleBtn: document.getElementById("ladderToggleBtn"),
+        restartTopBtn: document.getElementById("restartTopBtn"),
+
+        homeView: document.getElementById("homeView"),
+        gameView: document.getElementById("gameView"),
+        fffView: document.getElementById("fffView"),
+
+        profAdultBtn: document.getElementById("profAdultBtn"),
+        profJuniorBtn: document.getElementById("profJuniorBtn"),
+        adultCountBadge: document.getElementById("adultCountBadge"),
+        juniorCountBadge: document.getElementById("juniorCountBadge"),
+        topicsWrap: document.getElementById("topicsWrap"),
+        startThematicBtn: document.getElementById("startThematicBtn"),
+
         levelLabel: document.getElementById("levelLabel"),
+        safeStatusPill: document.getElementById("safeStatusPill"),
         currentPrizeLabel: document.getElementById("currentPrizeLabel"),
+        progressSteps: document.getElementById("progressSteps"),
+        modeBadgeText: document.getElementById("modeBadgeText"),
+        m5Tag: document.getElementById("m5Tag"),
+        m10Tag: document.getElementById("m10Tag"),
+        m15Tag: document.getElementById("m15Tag"),
+        questionBox: document.getElementById("questionBox"),
         topicLabel: document.getElementById("topicLabel"),
         questionText: document.getElementById("questionText"),
         explanationBox: document.getElementById("explanationBox"),
@@ -734,7 +1451,19 @@
         llFifty: document.getElementById("llFifty"),
         llAudience: document.getElementById("llAudience"),
         llPhone: document.getElementById("llPhone"),
-        soundBtn: document.getElementById("soundBtn")
+
+        fffMetaLabel: document.getElementById("fffMetaLabel"),
+        fffTimer: document.getElementById("fffTimer"),
+        fffTopic: document.getElementById("fffTopic"),
+        fffQuestion: document.getElementById("fffQuestion"),
+        fffCountdownBox: document.getElementById("fffCountdownBox"),
+        fffCountdownNum: document.getElementById("fffCountdownNum"),
+        fffPlayArea: document.getElementById("fffPlayArea"),
+        fffSlots: document.getElementById("fffSlots"),
+        fffOptions: document.getElementById("fffOptions"),
+        fffResetPickBtn: document.getElementById("fffResetPickBtn"),
+        fffSubmitBtn: document.getElementById("fffSubmitBtn"),
+        fffResultArea: document.getElementById("fffResultArea")
       };
 
       function escapeHtml(str) {
@@ -743,6 +1472,18 @@
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
+      }
+
+      function normalizeSheetUrl(rawUrl) {
+        const url = (rawUrl || "").trim();
+        if (!url) return "";
+        if (url.includes("output=csv") || url.includes("format=csv") || url.includes("tqx=out:csv")) return url;
+        if (url.includes("/pubhtml")) return url.replace("/pubhtml", "/pub?output=csv");
+        const match = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+        if (match && !url.includes("/d/e/")) {
+          return `https://docs.google.com/spreadsheets/d/${match[1]}/gviz/tq?tqx=out:csv`;
+        }
+        return url;
       }
 
       function parseCSV(text) {
@@ -757,28 +1498,14 @@
           const next = cleanText[i + 1];
 
           if (inQuotes) {
-            if (ch === '"' && next === '"') {
-              field += '"';
-              i++;
-            } else if (ch === '"') {
-              inQuotes = false;
-            } else {
-              field += ch;
-            }
+            if (ch === '"' && next === '"') { field += '"'; i++; }
+            else if (ch === '"') { inQuotes = false; }
+            else { field += ch; }
           } else {
-            if (ch === '"') {
-              inQuotes = true;
-            } else if (ch === ",") {
-              row.push(field.trim());
-              field = "";
-            } else if (ch === "\n") {
-              row.push(field.trim());
-              rows.push(row);
-              row = [];
-              field = "";
-            } else if (ch !== "\r") {
-              field += ch;
-            }
+            if (ch === '"') { inQuotes = true; }
+            else if (ch === ",") { row.push(field.trim()); field = ""; }
+            else if (ch === "\n") { row.push(field.trim()); rows.push(row); row = []; field = ""; }
+            else if (ch !== "\r") { field += ch; }
           }
         }
         if (field.length > 0 || row.length > 0) {
@@ -810,26 +1537,23 @@
         }
       }
 
-      async function loadQuestionBank() {
-        el.dbStatus.textContent = "⏳ Google Táblázat betöltése...";
-        let loaded = [];
-
-        for (const baseUrl of SHEET_URLS) {
-          if (!baseUrl) continue;
+      async function loadQuizSheet(profileKey) {
+        const urls = SHEET_CONFIG[profileKey] || [];
+        for (const raw of urls) {
+          const url = normalizeSheetUrl(raw);
+          if (!url) continue;
           try {
-            const csvText = await fetchWithTimeout(baseUrl, 7000);
+            const csvText = await fetchWithTimeout(url, 7000);
             const rows = parseCSV(csvText);
             const temp = [];
-
             for (let i = 1; i < rows.length; i++) {
               const r = rows[i];
               if (!r || r.length < 8) continue;
               const level = parseInt(r[0], 10);
               const correct = parseCorrectIndex(r[7]);
               if (isNaN(level) || level < 1 || level > 15 || !r[2] || correct === -1) continue;
-
               temp.push({
-                id: `gs_${level}_${i}_${r[2].slice(0, 18)}`,
+                id: `${profileKey}_${level}_${i}_${r[2].slice(0, 16)}`,
                 level,
                 topic: r[1] || "Általános",
                 q: r[2],
@@ -838,56 +1562,62 @@
                 exp: r[8] || ""
               });
             }
-
             if (temp.length >= 15) {
-              loaded = temp;
-              break;
+              banks[profileKey] = temp;
+              bankSource[profileKey] = "sheet";
+              return;
             }
-          } catch (err) {
-            console.warn("Betöltési kísérlet sikertelen:", baseUrl, err);
+          } catch (e) {
+            console.warn("Betöltési hiba:", profileKey, e);
           }
         }
-
-        if (loaded.length >= 15) {
-          questionBank = loaded;
-          el.dbStatus.textContent = `🟢 Google Táblázat (${loaded.length} kérdés)`;
-        } else {
-          questionBank = [...FALLBACK_QUESTIONS];
-          el.dbStatus.textContent = `⚠️ Alap bank (${FALLBACK_QUESTIONS.length} db)`;
-        }
-
-        initGame();
       }
 
-      function saveSeen() {
-        try {
-          localStorage.setItem("milliomos_seen_v1", JSON.stringify([...seenIds]));
-        } catch (e) {}
+      async function loadFffSheet() {
+        const urls = SHEET_CONFIG.sorkerdes || [];
+        for (const raw of urls) {
+          const url = normalizeSheetUrl(raw);
+          if (!url) continue;
+          try {
+            const csvText = await fetchWithTimeout(url, 7000);
+            const rows = parseCSV(csvText);
+            const temp = [];
+            for (let i = 1; i < rows.length; i++) {
+              const r = rows[i];
+              if (!r || r.length < 8) continue;
+              const ord = String(r[7] || "").trim().toUpperCase().replace(/[^ABCD]/g, "");
+              if (ord.length !== 4 || new Set(ord).size !== 4 || !r[2]) continue;
+              temp.push({
+                kor: (r[0] || "Felnőtt").trim(),
+                topic: r[1] || "Sorkérdés",
+                q: r[2],
+                a: [r[3] || "", r[4] || "", r[5] || "", r[6] || ""],
+                order: ord,
+                exp: r[8] || ""
+              });
+            }
+            if (temp.length >= 4) {
+              banks.sorkerdes = temp;
+              bankSource.sorkerdes = "sheet";
+              return;
+            }
+          } catch (e) {
+            console.warn("Sorkérdés betöltési hiba:", e);
+          }
+        }
       }
 
-      function pickQuestionForLevel(targetLevel, excludeId = null) {
-        let pool = questionBank.filter(q => q.level === targetLevel && q.id !== excludeId);
-        if (pool.length === 0) {
-          pool = questionBank
-            .filter(q => q.id !== excludeId)
-            .sort((a, b) => Math.abs(a.level - targetLevel) - Math.abs(b.level - targetLevel))
-            .slice(0, 5);
-        }
-
-        let unseen = pool.filter(q => !seenIds.has(q.id));
-        if (unseen.length === 0) {
-          pool.forEach(q => seenIds.delete(q.id));
-          unseen = pool;
-        }
-
-        const chosen = unseen[Math.floor(Math.random() * unseen.length)];
-        if (chosen) {
-          seenIds.add(chosen.id);
-          saveSeen();
-        }
-        return chosen;
+      async function loadAllBanks() {
+        el.dbStatus.textContent = "⏳ Kérdésbankok betöltése...";
+        await Promise.all([
+          loadQuizSheet("adult"),
+          loadQuizSheet("junior"),
+          loadFffSheet()
+        ]);
+        updateHomeUI();
       }
 
+      // ================= HANG =================
       function playTone(freq, duration, type = "sine", vol = 0.12) {
         if (!soundOn) return;
         try {
@@ -907,170 +1637,406 @@
       }
 
       function playCorrectSound() {
-        playTone(523.25, 0.16);
-        setTimeout(() => playTone(659.25, 0.16), 130);
-        setTimeout(() => playTone(783.99, 0.35), 260);
+        playTone(523.25, 0.15);
+        setTimeout(() => playTone(659.25, 0.15), 120);
+        setTimeout(() => playTone(783.99, 0.34), 240);
+      }
+
+      function playMilestoneSound() {
+        playTone(523.25, 0.14);
+        setTimeout(() => playTone(659.25, 0.14), 110);
+        setTimeout(() => playTone(783.99, 0.14), 220);
+        setTimeout(() => playTone(1046.5, 0.42), 330);
       }
 
       function playWrongSound() {
-        playTone(220, 0.25, "sawtooth", 0.1);
-        setTimeout(() => playTone(165, 0.45, "sawtooth", 0.1), 220);
+        playTone(220, 0.24, "sawtooth", 0.1);
+        setTimeout(() => playTone(165, 0.44, "sawtooth", 0.1), 210);
       }
 
-      function clearPhoneTimers() {
-        clearInterval(phoneTimerId);
-        clearTimeout(phoneAdviceTimeoutId);
-        phoneTimerId = null;
-        phoneAdviceTimeoutId = null;
-      }
-
-      function initGame() {
+      // ================= NÉZETVÁLTÁS =================
+      function switchView(name) {
         clearPhoneTimers();
-        state = {
+        stopFffTimers();
+        closeModal();
+        el.ladderPanel.classList.remove("mobile-open");
+
+        el.homeView.classList.toggle("active", name === "home");
+        el.gameView.classList.toggle("active", name === "game");
+        el.fffView.classList.toggle("active", name === "fff");
+
+        el.homeNavBtn.classList.toggle("hidden", name === "home");
+        el.ladderToggleBtn.classList.toggle("hidden", name !== "game");
+        el.restartTopBtn.classList.toggle("hidden", name === "home");
+        updateHeaderStatus();
+      }
+
+      function updateHeaderStatus() {
+        const label = currentProfile === "junior" ? "⚽ Junior" : "👩 Felnőtt";
+        const count = banks[currentProfile].length;
+        const icon = bankSource[currentProfile] === "sheet" ? "🟢" : "📦";
+        el.dbStatus.textContent = `${icon} ${label} (${count} kérdés)`;
+      }
+
+      // ================= KEZDŐKÉPERNYŐ LOGIKA =================
+      function setProfile(prof) {
+        currentProfile = prof;
+        selectedTopics.clear();
+        try { localStorage.setItem("milliomos_profile_v2", prof); } catch (e) {}
+        updateHomeUI();
+      }
+
+      function updateHomeUI() {
+        el.profAdultBtn.classList.toggle("selected", currentProfile === "adult");
+        el.profJuniorBtn.classList.toggle("selected", currentProfile === "junior");
+
+        el.adultCountBadge.textContent = `${bankSource.adult === "sheet" ? "🟢" : "📦"} ${banks.adult.length} db`;
+        el.juniorCountBadge.textContent = `${bankSource.junior === "sheet" ? "🟢" : "📦"} ${banks.junior.length} db`;
+        updateHeaderStatus();
+
+        // Témakörök kigyűjtése a választott profil bankjából
+        const bank = banks[currentProfile];
+        const counts = {};
+        bank.forEach(q => {
+          counts[q.topic] = (counts[q.topic] || 0) + 1;
+        });
+
+        const sortedTopics = Object.entries(counts).sort((a, b) => {
+          if (currentProfile === "junior") {
+            if (a[0] === "Foci") return -1;
+            if (b[0] === "Foci") return 1;
+          }
+          return b[1] - a[1];
+        });
+
+        el.topicsWrap.innerHTML = "";
+        sortedTopics.forEach(([topic, cnt]) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "topic-chip" + (selectedTopics.has(topic) ? " selected" : "");
+          const icon = topic === "Foci" ? "⚽ " : "";
+          chip.innerHTML = `<span>${icon}${escapeHtml(topic)}</span><span class="cnt">(${cnt})</span>`;
+          chip.onclick = () => {
+            if (selectedTopics.has(topic)) selectedTopics.delete(topic);
+            else selectedTopics.add(topic);
+            updateHomeUI();
+          };
+          el.topicsWrap.appendChild(chip);
+        });
+
+        const chosenCount = bank.filter(q => selectedTopics.has(q.topic)).length;
+        if (selectedTopics.size === 0) {
+          el.startThematicBtn.disabled = true;
+          el.startThematicBtn.textContent = "Válassz fentről legalább 1 témakört!";
+        } else {
+          el.startThematicBtn.disabled = false;
+          el.startThematicBtn.textContent = `📚 Tematikus játék indítása (${chosenCount} kérdésből)`;
+        }
+      }
+
+      // ================= LÁTOTT KÉRDÉSEK (PROFILONKÉNT KÜLÖN) =================
+      function getSeenSet(prof) {
+        try {
+          const raw = JSON.parse(localStorage.getItem(`milliomos_seen_${prof}_v2`) || "[]");
+          return new Set(Array.isArray(raw) ? raw : []);
+        } catch (e) {
+          return new Set();
+        }
+      }
+
+      function saveSeenSet(prof, setObj) {
+        try {
+          localStorage.setItem(`milliomos_seen_${prof}_v2`, JSON.stringify([...setObj]));
+        } catch (e) {}
+      }
+
+      // ================= MILLIOMOS JÁTÉK =================
+      function buildGameDeck(topicsFilter = null) {
+        const fullBank = banks[currentProfile];
+        const filtered = (topicsFilter && topicsFilter.size > 0)
+          ? fullBank.filter(q => topicsFilter.has(q.topic))
+          : fullBank;
+
+        const seen = getSeenSet(currentProfile);
+        const deck = [];
+        const usedInRun = new Set();
+
+        for (let lvl = 1; lvl <= 15; lvl++) {
+          let pool = filtered.filter(q => q.level === lvl && !usedInRun.has(q.id));
+          if (pool.length === 0) {
+            // Ha adott témában nincs pontosan ekkora szintű kérdés, a legközelebbi szintűt választjuk
+            pool = filtered
+              .filter(q => !usedInRun.has(q.id))
+              .sort((a, b) => Math.abs(a.level - lvl) - Math.abs(b.level - lvl))
+              .slice(0, 4);
+          }
+          if (pool.length === 0) {
+            // Ha a választott témában összesen kevesebb mint 15 kérdés van, kiegészítjük a teljes bankból
+            pool = fullBank
+              .filter(q => !usedInRun.has(q.id))
+              .sort((a, b) => Math.abs(a.level - lvl) - Math.abs(b.level - lvl))
+              .slice(0, 5);
+          }
+
+          let unseen = pool.filter(q => !seen.has(q.id));
+          if (unseen.length === 0) {
+            pool.forEach(q => seen.delete(q.id));
+            unseen = pool;
+          }
+
+          const chosen = unseen[Math.floor(Math.random() * unseen.length)];
+          if (chosen) {
+            usedInRun.add(chosen.id);
+            seen.add(chosen.id);
+            deck.push(chosen);
+          }
+        }
+
+        saveSeenSet(currentProfile, seen);
+        return deck;
+      }
+
+      function startMillionaireGame(topicsFilter = null) {
+        clearPhoneTimers();
+        const activeTopics = topicsFilter ? new Set(topicsFilter) : null;
+        const deck = buildGameDeck(activeTopics);
+        const modeText = (activeTopics && activeTopics.size > 0)
+          ? `📚 ${[...activeTopics].slice(0, 2).join(", ")}${activeTopics.size > 2 ? ` +${activeTopics.size - 2}` : ""}`
+          : (currentProfile === "junior" ? "⚽ Junior – Vegyes" : "💎 Felnőtt – Vegyes");
+
+        gameState = {
+          deck,
+          activeTopics,
+          modeText,
           level: 0,
           selected: null,
           locked: false,
           waitingNext: false,
           gameOver: false,
+          justHitSafe: false,
           hiddenOptions: new Set(),
-          lifelines: { fifty: true, audience: true, phone: true },
-          currentQ: null
+          lifelines: { fifty: true, audience: true, phone: true }
         };
-        closeModal();
-        el.ladderPanel.classList.remove("mobile-open");
-        loadLevel(0);
-      }
-      window.initGame = initGame;
 
-      function loadLevel(lvl) {
-        state.level = lvl;
-        state.selected = null;
-        state.locked = false;
-        state.waitingNext = false;
-        state.hiddenOptions = new Set();
-        state.currentQ = pickQuestionForLevel(lvl + 1);
-        render();
+        switchView("game");
+        renderGame();
+      }
+      window.startSameModeAgain = () => startMillionaireGame(gameState.activeTopics);
+
+      function getCurrentGuaranteedAmount(level, passedCurrent) {
+        const effectivePassed = passedCurrent ? level + 1 : level;
+        if (effectivePassed >= 10) return PRIZES[9];
+        if (effectivePassed >= 5) return PRIZES[4];
+        return "0 Ft";
       }
 
-      function render() {
-        const q = state.currentQ;
+      function renderProgressBar() {
+        const lvl = gameState.level;
+        const completedCount = gameState.waitingNext || (gameState.gameOver && gameState.selected === gameState.deck[lvl]?.c)
+          ? lvl + 1
+          : lvl;
+
+        el.progressSteps.innerHTML = "";
+        for (let i = 0; i < 15; i++) {
+          const step = document.createElement("div");
+          step.className = "p-step";
+          const isSafe = SAFE_LEVELS.includes(i);
+          const isTop = i === 14;
+          if (isSafe || isTop) step.classList.add("milestone");
+
+          if (i < completedCount) {
+            step.classList.add("passed");
+          } else if (i === lvl && !gameState.gameOver) {
+            step.classList.add("current");
+          }
+
+          if (isTop) {
+            step.innerHTML = "🏆";
+            step.title = "15. kérdés – 50 000 000 Ft (Főnyeremény)";
+          } else if (isSafe) {
+            step.innerHTML = i < completedCount ? "🛡️" : `${i + 1}`;
+            step.title = `${i + 1}. kérdés – ${PRIZES[i]} (GARANTÁLT PONT)`;
+          } else {
+            step.textContent = i + 1;
+            step.title = `${i + 1}. kérdés – ${PRIZES[i]}`;
+          }
+          el.progressSteps.appendChild(step);
+        }
+
+        el.modeBadgeText.textContent = gameState.modeText;
+        el.m5Tag.classList.toggle("reached", completedCount >= 5);
+        el.m10Tag.classList.toggle("reached", completedCount >= 10);
+        el.m15Tag.classList.toggle("reached", completedCount >= 15);
+      }
+
+      function renderGame() {
+        const q = gameState.deck[gameState.level];
         if (!q) return;
 
-        el.levelLabel.textContent = `${state.level + 1}. kérdés / 15`;
-        el.currentPrizeLabel.textContent = PRIZES[state.level];
-        el.topicLabel.textContent = q.topic;
+        const isMilestoneNow = SAFE_LEVELS.includes(gameState.level) && !gameState.waitingNext && !gameState.gameOver;
+        const safeAmount = getCurrentGuaranteedAmount(gameState.level, gameState.waitingNext);
+
+        el.levelLabel.textContent = `${gameState.level + 1}. kérdés / 15`;
+        el.currentPrizeLabel.textContent = PRIZES[gameState.level];
+
+        if (isMilestoneNow) {
+          el.safeStatusPill.className = "safe-pill milestone-now";
+          el.safeStatusPill.textContent = `🛡️ GARANTÁLT SZINT!`;
+        } else if (safeAmount !== "0 Ft") {
+          el.safeStatusPill.className = "safe-pill unlocked";
+          el.safeStatusPill.textContent = `🛡️ Biztos: ${safeAmount}`;
+        } else {
+          el.safeStatusPill.className = "safe-pill";
+          el.safeStatusPill.textContent = `🛡️ Biztos: 0 Ft`;
+        }
+
+        el.questionBox.classList.toggle("milestone-q", isMilestoneNow || gameState.level === 14);
+        el.topicLabel.textContent = q.topic + (isMilestoneNow ? " · 🛡️ GARANTÁLT NYEREMÉNYÉRT" : "");
         el.questionText.textContent = q.q;
 
-        if (state.waitingNext && q.exp) {
-          el.explanationBox.textContent = `💡 ${q.exp}`;
-          el.explanationBox.classList.add("visible");
+        if (gameState.waitingNext) {
+          let note = "";
+          if (gameState.justHitSafe) {
+            note = `🛡️ GARANTÁLT NYEREMÉNY ELÉRVE: ${PRIZES[gameState.level]}! `;
+          }
+          if (q.exp) note += `💡 ${q.exp}`;
+          if (note) {
+            el.explanationBox.textContent = note;
+            el.explanationBox.classList.add("visible");
+          } else {
+            el.explanationBox.classList.remove("visible");
+          }
         } else {
           el.explanationBox.classList.remove("visible");
         }
+
+        renderProgressBar();
 
         el.answersGrid.innerHTML = "";
         q.a.forEach((text, idx) => {
           const btn = document.createElement("button");
           btn.className = "answer-btn";
-          if (state.hiddenOptions.has(idx)) btn.classList.add("hidden-opt");
-          if (state.selected === idx && !state.waitingNext && !state.gameOver) btn.classList.add("selected");
-          if ((state.waitingNext || state.gameOver) && idx === q.c) btn.classList.add("correct");
-          if (state.gameOver && state.selected === idx && idx !== q.c) btn.classList.add("wrong");
+          if (gameState.hiddenOptions.has(idx)) btn.classList.add("hidden-opt");
+          if (gameState.selected === idx && !gameState.waitingNext && !gameState.gameOver) btn.classList.add("selected");
+          if ((gameState.waitingNext || gameState.gameOver) && idx === q.c) btn.classList.add("correct");
+          if (gameState.gameOver && gameState.selected === idx && idx !== q.c) btn.classList.add("wrong");
 
-          btn.disabled = state.locked || state.waitingNext || state.gameOver || state.hiddenOptions.has(idx);
+          btn.disabled = gameState.locked || gameState.waitingNext || gameState.gameOver || gameState.hiddenOptions.has(idx);
           btn.innerHTML = `<span class="letter">${LETTERS[idx]}:</span><span>${escapeHtml(text)}</span>`;
           btn.onclick = () => selectAnswer(idx);
           el.answersGrid.appendChild(btn);
         });
 
-        if (state.waitingNext) {
+        if (gameState.waitingNext) {
           el.confirmBtn.textContent = "Következő kérdés →";
           el.confirmBtn.disabled = false;
         } else {
           el.confirmBtn.textContent = "Megjelöljük!";
-          el.confirmBtn.disabled = state.selected === null || state.locked || state.gameOver;
+          el.confirmBtn.disabled = gameState.selected === null || gameState.locked || gameState.gameOver;
         }
 
-        el.walkBtn.disabled = state.level === 0 || state.locked || state.waitingNext || state.gameOver;
+        el.walkBtn.disabled = gameState.level === 0 || gameState.locked || gameState.waitingNext || gameState.gameOver;
 
-        const llDisabled = state.locked || state.waitingNext || state.gameOver;
-        el.llFifty.disabled = !state.lifelines.fifty || llDisabled;
-        el.llAudience.disabled = !state.lifelines.audience || llDisabled;
-        el.llPhone.disabled = !state.lifelines.phone || llDisabled;
+        const llDisabled = gameState.locked || gameState.waitingNext || gameState.gameOver;
+        el.llFifty.disabled = !gameState.lifelines.fifty || llDisabled;
+        el.llAudience.disabled = !gameState.lifelines.audience || llDisabled;
+        el.llPhone.disabled = !gameState.lifelines.phone || llDisabled;
 
+        // Teljes nyereménylétra panel
+        const passedLimit = gameState.waitingNext ? gameState.level + 1 : gameState.level;
         el.ladderList.innerHTML = "";
         for (let i = PRIZES.length - 1; i >= 0; i--) {
           const row = document.createElement("div");
           row.className = "ladder-row";
-          if (SAFE_LEVELS.includes(i)) row.classList.add("safe");
-          if (i < state.level) row.classList.add("passed");
-          if (i === state.level) row.classList.add("active");
-          row.innerHTML = `<span>${i + 1}.</span><span>${PRIZES[i]}</span>`;
+          const isSafe = SAFE_LEVELS.includes(i);
+          if (isSafe) row.classList.add("safe");
+          if (i === 14) row.classList.add("top-prize");
+          if (i < passedLimit) row.classList.add("passed");
+          if (i === gameState.level && !gameState.waitingNext) row.classList.add("active");
+
+          const badge = i === 14
+            ? "🏆 "
+            : isSafe
+              ? (i < passedLimit ? "🛡️✓ " : "🛡️ ")
+              : "";
+          row.innerHTML = `<span>${i + 1}. ${badge}</span><span>${PRIZES[i]}</span>`;
           el.ladderList.appendChild(row);
         }
       }
 
       function selectAnswer(idx) {
-        if (state.locked || state.waitingNext || state.gameOver) return;
-        state.selected = idx;
+        if (gameState.locked || gameState.waitingNext || gameState.gameOver) return;
+        gameState.selected = idx;
         playTone(330, 0.08);
-        render();
+        renderGame();
       }
 
       el.confirmBtn.onclick = () => {
-        if (state.waitingNext) {
-          loadLevel(state.level + 1);
+        if (gameState.waitingNext) {
+          gameState.level++;
+          gameState.selected = null;
+          gameState.locked = false;
+          gameState.waitingNext = false;
+          gameState.justHitSafe = false;
+          gameState.hiddenOptions = new Set();
+          renderGame();
           return;
         }
-        if (state.selected === null || state.locked) return;
+        if (gameState.selected === null || gameState.locked) return;
 
-        state.locked = true;
+        gameState.locked = true;
         playTone(260, 0.25, "triangle");
-        render();
+        renderGame();
 
         setTimeout(() => {
-          const q = state.currentQ;
-          const isCorrect = state.selected === q.c;
+          const q = gameState.deck[gameState.level];
+          const isCorrect = gameState.selected === q.c;
           if (isCorrect) {
-            playCorrectSound();
-            if (state.level === PRIZES.length - 1) {
-              state.gameOver = true;
-              render();
+            const hitMilestone = SAFE_LEVELS.includes(gameState.level);
+            if (hitMilestone || gameState.level === 14) playMilestoneSound();
+            else playCorrectSound();
+
+            if (gameState.level === PRIZES.length - 1) {
+              gameState.gameOver = true;
+              renderGame();
               openModal(`
                 <h2>🏆 FŐNYEREMÉNY!</h2>
-                <p>Gratulálunk! Mind a 15 kérdésre helyesen válaszoltál, a nyereményed <strong>${PRIZES[14]}</strong>!</p>
+                <p>Elképesztő! Mind a 15 kérdésre helyesen válaszoltál, a nyereményed <strong>${PRIZES[14]}</strong>!</p>
                 ${q.exp ? `<div class="modal-note">💡 ${escapeHtml(q.exp)}</div>` : ""}
                 <div class="modal-actions">
-                  <button class="btn-primary" onclick="initGame()">Új játék indítása</button>
+                  <button class="btn-primary" onclick="startSameModeAgain()">Új játék</button>
+                  <button class="btn-secondary" onclick="goHomeFromModal()">🏠 Menü</button>
                 </div>
               `);
             } else {
-              state.waitingNext = true;
-              state.locked = false;
-              render();
+              gameState.waitingNext = true;
+              gameState.justHitSafe = hitMilestone;
+              gameState.locked = false;
+              renderGame();
             }
           } else {
             playWrongSound();
-            state.gameOver = true;
-            render();
-            const guaranteed = state.level >= 10 ? PRIZES[9] : state.level >= 5 ? PRIZES[4] : "0 Ft";
+            gameState.gameOver = true;
+            renderGame();
+            const guaranteed = getCurrentGuaranteedAmount(gameState.level, false);
             setTimeout(() => {
               openModal(`
                 <h2>Sajnos nem ez a helyes válasz</h2>
                 <p>A helyes válasz: <strong>${LETTERS[q.c]}: ${escapeHtml(q.a[q.c])}</strong>.<br><br>
-                Elért biztos nyeremény: <strong>${guaranteed}</strong></p>
+                🛡️ Elért biztos nyeremény: <strong>${guaranteed}</strong></p>
                 ${q.exp ? `<div class="modal-note">💡 ${escapeHtml(q.exp)}</div>` : ""}
                 <div class="modal-actions">
-                  <button class="btn-primary" onclick="initGame()">Próbáljuk újra!</button>
+                  <button class="btn-primary" onclick="startSameModeAgain()">Újrapróbálom!</button>
+                  <button class="btn-secondary" onclick="goHomeFromModal()">🏠 Menü</button>
                 </div>
               `);
-            }, 750);
+            }, 700);
           }
-        }, 850);
+        }, 820);
       };
 
       el.walkBtn.onclick = () => {
-        const won = PRIZES[state.level - 1];
+        const won = PRIZES[gameState.level - 1];
         openModal(`
           <h2>🛑 Biztosan megállsz?</h2>
           <p>Ha most megállsz, biztosan elviszed az eddig megszerzett <strong>${won}</strong> összeget.</p>
@@ -1082,46 +2048,50 @@
       };
 
       window.confirmWalk = (won) => {
-        state.gameOver = true;
-        const q = state.currentQ;
+        gameState.gameOver = true;
+        const q = gameState.deck[gameState.level];
         playCorrectSound();
-        render();
+        renderGame();
         openModal(`
           <h2>👏 Szép játék!</h2>
-          <p>Megálltál a ${state.level + 1}. kérdésnél, a nyereményed: <strong>${won}</strong>.<br>
+          <p>Megálltál a ${gameState.level + 1}. kérdésnél, a nyereményed: <strong>${won}</strong>.<br>
           A helyes válasz: <strong>${LETTERS[q.c]}: ${escapeHtml(q.a[q.c])}</strong>.</p>
           ${q.exp ? `<div class="modal-note">💡 ${escapeHtml(q.exp)}</div>` : ""}
           <div class="modal-actions">
-            <button class="btn-primary" onclick="initGame()">Új játék</button>
+            <button class="btn-primary" onclick="startSameModeAgain()">Új játék</button>
+            <button class="btn-secondary" onclick="goHomeFromModal()">🏠 Menü</button>
           </div>
         `);
       };
 
+      // 50:50
       el.llFifty.onclick = () => {
-        state.lifelines.fifty = false;
-        const wrongs = [0, 1, 2, 3].filter(i => i !== state.currentQ.c);
+        gameState.lifelines.fifty = false;
+        const q = gameState.deck[gameState.level];
+        const wrongs = [0, 1, 2, 3].filter(i => i !== q.c);
         wrongs.sort(() => Math.random() - 0.5);
-        state.hiddenOptions.add(wrongs[0]);
-        state.hiddenOptions.add(wrongs[1]);
-        if (state.hiddenOptions.has(state.selected)) state.selected = null;
+        gameState.hiddenOptions.add(wrongs[0]);
+        gameState.hiddenOptions.add(wrongs[1]);
+        if (gameState.hiddenOptions.has(gameState.selected)) gameState.selected = null;
         playTone(440, 0.15);
-        render();
+        renderGame();
       };
 
+      // Közönség
       el.llAudience.onclick = () => {
-        state.lifelines.audience = false;
-        const activeIdx = [0, 1, 2, 3].filter(i => !state.hiddenOptions.has(i));
-        const baseCorrect = state.level < 5 ? 72 : state.level < 10 ? 54 : 36;
+        gameState.lifelines.audience = false;
+        const q = gameState.deck[gameState.level];
+        const activeIdx = [0, 1, 2, 3].filter(i => !gameState.hiddenOptions.has(i));
+        const baseCorrect = gameState.level < 5 ? 72 : gameState.level < 10 ? 54 : 36;
         let correctPct = Math.min(90, Math.max(25, baseCorrect + Math.floor(Math.random() * 17 - 8)));
         let remaining = 100 - correctPct;
         const pcts = { 0: 0, 1: 0, 2: 0, 3: 0 };
-        pcts[state.currentQ.c] = correctPct;
+        pcts[q.c] = correctPct;
 
-        const others = activeIdx.filter(i => i !== state.currentQ.c);
+        const others = activeIdx.filter(i => i !== q.c);
         others.forEach((idx, pos) => {
-          if (pos === others.length - 1) {
-            pcts[idx] = remaining;
-          } else {
+          if (pos === others.length - 1) pcts[idx] = remaining;
+          else {
             const share = Math.floor(Math.random() * (remaining + 1));
             pcts[idx] = share;
             remaining -= share;
@@ -1137,7 +2107,7 @@
         `).join("");
 
         playTone(500, 0.18);
-        render();
+        renderGame();
         openModal(`
           <h2>👥 A közönség szavazata</h2>
           <div class="chart">${barsHtml}</div>
@@ -1146,6 +2116,14 @@
           </div>
         `);
       };
+
+      // Telefonos segítség javaslattal
+      function clearPhoneTimers() {
+        clearInterval(phoneTimerId);
+        clearTimeout(phoneAdviceTimeoutId);
+        phoneTimerId = null;
+        phoneAdviceTimeoutId = null;
+      }
 
       function buildPhoneAdvice(q, level, hiddenOptions) {
         const friend = FRIEND_NAMES[Math.floor(Math.random() * FRIEND_NAMES.length)];
@@ -1156,9 +2134,7 @@
         let chosenIdx = q.c;
         if (!picksCorrect) {
           const activeWrongs = activeIdx.filter(i => i !== q.c);
-          if (activeWrongs.length > 0) {
-            chosenIdx = activeWrongs[Math.floor(Math.random() * activeWrongs.length)];
-          }
+          if (activeWrongs.length > 0) chosenIdx = activeWrongs[Math.floor(Math.random() * activeWrongs.length)];
         }
 
         const art = chosenIdx === 0 ? "az" : "a";
@@ -1168,38 +2144,25 @@
         let confidence, message;
         if (level < 5 && picksCorrect) {
           confidence = 90 + Math.floor(Math.random() * 10);
-          const lines = [
-            `Szia! Ezt biztosan tudom, ${art} ${letter} a helyes, nyugodtan jelöld meg!`,
-            `Ó, ez megvan! Szerintem ${confidence}%-ra ${art} ${letter} lesz a jó válasz.`
-          ];
-          message = lines[Math.floor(Math.random() * lines.length)];
+          message = `Szia! Ezt biztosan tudom, ${art} ${letter} a helyes (${confidence}%), nyugodtan jelöld meg!`;
         } else if (level < 10) {
           confidence = picksCorrect ? (70 + Math.floor(Math.random() * 18)) : (55 + Math.floor(Math.random() * 20));
-          const lines = [
-            `Várj egy pillanat... Elég biztos vagyok benne, hogy ${art} ${letter}, úgy ${confidence}%-ra mondanám.`,
-            `Ha jól emlékszem, ${art} ${letter} a megoldás (${confidence}%), de azért gondold át te is!`
-          ];
-          message = lines[Math.floor(Math.random() * lines.length)];
+          message = `Várj egy pillanat... Elég biztos vagyok benne, hogy ${art} ${letter} (${confidence}%), de gondold át te is!`;
         } else {
           confidence = picksCorrect ? (55 + Math.floor(Math.random() * 22)) : (40 + Math.floor(Math.random() * 25));
-          const lines = [
-            `Hú, ez nagyon kemény kérdés... Nem akarlak félrevezetni, csak ${confidence}%-ra tippelném ${art} ${letter}-t.`,
-            `Kettő között vacillálok, de mintha rémlene valami – én inkább ${art} ${letter} felé hajlok (${confidence}%).`
-          ];
-          message = lines[Math.floor(Math.random() * lines.length)];
+          message = `Hú, ez nagyon kemény kérdés... Csak ${confidence}%-ra tippelném ${art} ${letter}-t.`;
         }
-
         return { friend, letter, answerText, message };
       }
 
       el.llPhone.onclick = () => {
-        state.lifelines.phone = false;
+        gameState.lifelines.phone = false;
         clearPhoneTimers();
-        render();
+        renderGame();
 
-        const q = state.currentQ;
-        const activeIdx = [0, 1, 2, 3].filter(i => !state.hiddenOptions.has(i));
-        const advice = buildPhoneAdvice(q, state.level, state.hiddenOptions);
+        const q = gameState.deck[gameState.level];
+        const activeIdx = [0, 1, 2, 3].filter(i => !gameState.hiddenOptions.has(i));
+        const advice = buildPhoneAdvice(q, gameState.level, gameState.hiddenOptions);
         let sec = 30;
         let adviceShown = false;
 
@@ -1237,14 +2200,11 @@
         };
 
         document.getElementById("showAdviceNowBtn").onclick = revealAdvice;
-
         document.getElementById("startPhoneBtn").onclick = (e) => {
           e.target.disabled = true;
           e.target.textContent = "📞 Hívás folyamatban...";
           playTone(580, 0.12);
-
           phoneAdviceTimeoutId = setTimeout(revealAdvice, 5000);
-
           phoneTimerId = setInterval(() => {
             sec--;
             const disp = document.getElementById("phoneTimerDisplay");
@@ -1259,11 +2219,227 @@
         };
       };
 
-      window.stopPhoneAndClose = () => {
-        clearPhoneTimers();
-        closeModal();
+      window.stopPhoneAndClose = () => { clearPhoneTimers(); closeModal(); };
+
+      // ================= SORKÉRDÉS (JÁTÉKBA KERÜLÉS 8 FŐVEL) =================
+      function stopFffTimers() {
+        cancelAnimationFrame(fffState.rafId);
+        clearInterval(fffState.countdownId);
+        fffState.rafId = null;
+        fffState.countdownId = null;
+      }
+
+      function pickFffQuestion() {
+        const targetLabel = currentProfile === "junior" ? "junior" : "felnőtt";
+        let pool = banks.sorkerdes.filter(item => item.kor.toLowerCase().includes(targetLabel));
+        if (pool.length === 0) pool = banks.sorkerdes;
+
+        let unseen = pool.filter((_, idx) => !fffState.usedIdx.has(`${targetLabel}_${idx}`));
+        if (unseen.length === 0) {
+          fffState.usedIdx.clear();
+          unseen = pool;
+        }
+        const chosen = unseen[Math.floor(Math.random() * unseen.length)];
+        const poolIdx = pool.indexOf(chosen);
+        fffState.usedIdx.add(`${targetLabel}_${poolIdx}`);
+        return chosen;
+      }
+
+      function startFffRound() {
+        stopFffTimers();
+        switchView("fff");
+
+        const q = pickFffQuestion();
+        fffState.current = q;
+        fffState.picks = [];
+        fffState.finished = false;
+
+        el.fffMetaLabel.textContent = currentProfile === "junior" ? "⚽ Junior sorkérdés (8 fő)" : "👩 Felnőtt sorkérdés (8 fő)";
+        el.fffTimer.textContent = "0.00 mp";
+        el.fffTopic.textContent = q.topic;
+        el.fffQuestion.textContent = q.q;
+
+        el.fffResultArea.classList.add("hidden");
+        el.fffPlayArea.classList.add("hidden");
+        el.fffCountdownBox.classList.remove("hidden");
+
+        let cd = 3;
+        el.fffCountdownNum.textContent = cd;
+        playTone(440, 0.1);
+
+        fffState.countdownId = setInterval(() => {
+          cd--;
+          if (cd > 0) {
+            el.fffCountdownNum.textContent = cd;
+            playTone(440, 0.1);
+          } else {
+            clearInterval(fffState.countdownId);
+            playTone(660, 0.16);
+            beginFffActivePhase();
+          }
+        }, 900);
+      }
+      window.startFffRound = startFffRound;
+
+      function beginFffActivePhase() {
+        el.fffCountdownBox.classList.add("hidden");
+        el.fffPlayArea.classList.remove("hidden");
+        fffState.startTime = performance.now();
+        renderFffPlay();
+
+        const tick = () => {
+          if (fffState.finished) return;
+          const sec = (performance.now() - fffState.startTime) / 1000;
+          el.fffTimer.textContent = `${sec.toFixed(2)} mp`;
+          fffState.rafId = requestAnimationFrame(tick);
+        };
+        fffState.rafId = requestAnimationFrame(tick);
+      }
+
+      function renderFffPlay() {
+        const q = fffState.current;
+        el.fffSlots.innerHTML = "";
+        for (let i = 0; i < 4; i++) {
+          const slot = document.createElement("div");
+          const pickedLetter = fffState.picks[i];
+          slot.className = "fff-slot" + (pickedLetter ? " filled" : "");
+          slot.textContent = pickedLetter ? `${i + 1}. ${pickedLetter}` : `${i + 1}. —`;
+          el.fffSlots.appendChild(slot);
+        }
+
+        el.fffOptions.innerHTML = "";
+        q.a.forEach((txt, idx) => {
+          const letter = LETTERS[idx];
+          const pos = fffState.picks.indexOf(letter);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "fff-opt-btn" + (pos !== -1 ? " picked" : "");
+          btn.innerHTML = `
+            <span class="letter">${letter}:</span>
+            <span>${escapeHtml(txt)}</span>
+            ${pos !== -1 ? `<span class="fff-rank-badge">${pos + 1}</span>` : ""}
+          `;
+          btn.onclick = () => {
+            if (fffState.finished) return;
+            if (pos !== -1) {
+              // Ha rábök egy már kiválasztottra, visszaveszi onnantól
+              fffState.picks = fffState.picks.slice(0, pos);
+            } else if (fffState.picks.length < 4) {
+              fffState.picks.push(letter);
+            }
+            playTone(360 + fffState.picks.length * 45, 0.07);
+            renderFffPlay();
+          };
+          el.fffOptions.appendChild(btn);
+        });
+
+        el.fffSubmitBtn.disabled = fffState.picks.length !== 4;
+      }
+
+      el.fffResetPickBtn.onclick = () => {
+        if (fffState.finished) return;
+        fffState.picks = [];
+        playTone(280, 0.08);
+        renderFffPlay();
       };
 
+      el.fffSubmitBtn.onclick = () => {
+        if (fffState.finished || fffState.picks.length !== 4) return;
+        fffState.finished = true;
+        cancelAnimationFrame(fffState.rafId);
+
+        const myTime = (performance.now() - fffState.startTime) / 1000;
+        el.fffTimer.textContent = `${myTime.toFixed(2)} mp`;
+        const myOrder = fffState.picks.join("");
+        const q = fffState.current;
+        const myCorrect = myOrder === q.order;
+
+        // 7 szimulált ellenfél generálása
+        const namePool = [...(currentProfile === "junior" ? OPPONENTS_JUNIOR : OPPONENTS_ADULT)];
+        namePool.sort(() => Math.random() - 0.5);
+        const players = [
+          { name: "TE (Saját eredmény)", time: myTime, correct: myCorrect, isMe: true }
+        ];
+
+        for (let i = 0; i < 7; i++) {
+          const isFastRival = i < 2;
+          const oppTime = isFastRival
+            ? (3.6 + Math.random() * 3.8)
+            : (5.2 + Math.random() * 7.2);
+          const oppCorrect = Math.random() < (isFastRival ? 0.62 : 0.45);
+          players.push({ name: namePool[i], time: oppTime, correct: oppCorrect, isMe: false });
+        }
+
+        // Rangsor: helyes válaszadók idő szerint elöl, utána hibázók idő szerint
+        players.sort((a, b) => {
+          if (a.correct !== b.correct) return a.correct ? -1 : 1;
+          return a.time - b.time;
+        });
+
+        const winner = players.find(p => p.correct);
+        const iWon = winner && winner.isMe;
+
+        if (iWon) playMilestoneSound();
+        else if (myCorrect) playCorrectSound();
+        else playWrongSound();
+
+        const solHtml = q.order.split("").map((ltr, idx) => {
+          const optIdx = LETTERS.indexOf(ltr);
+          return `<div class="fff-sol-row"><span class="fff-sol-num">${idx + 1}</span><span><strong>${ltr}:</strong> ${escapeHtml(q.a[optIdx])}</span></div>`;
+        }).join("");
+
+        const boardHtml = players.map((p, idx) => {
+          const isWin = winner === p;
+          const cls = `fff-board-row${p.isMe ? " me" : ""}${isWin ? " winner" : ""}`;
+          const icon = isWin ? "🏆" : (p.correct ? "✅" : "❌");
+          return `
+            <div class="${cls}">
+              <span>${idx + 1}. ${icon} ${escapeHtml(p.name)}</span>
+              <span>${p.correct ? `${p.time.toFixed(2)} mp` : `Hibás (${p.time.toFixed(2)} mp)`}</span>
+            </div>
+          `;
+        }).join("");
+
+        let headline, subText;
+        if (iWon) {
+          headline = "🏆 BEJUTOTTÁL A SZÉKBE!";
+          subText = `Te voltál a leggyorsabb helyes válaszadó (${myTime.toFixed(2)} mp)! Indulhat a 15 kérdéses játék!`;
+        } else if (myCorrect) {
+          headline = "👏 Helyes sorrend, de más gyorsabb volt!";
+          subText = `A te időd: ${myTime.toFixed(2)} mp. A győztes ${winner.name} (${winner.time.toFixed(2)} mp) lett.`;
+        } else {
+          headline = "❌ Sajnos elrontottad a sorrendet";
+          subText = `A te tipped: ${myOrder} · Helyes sorrend: ${q.order}`;
+        }
+
+        el.fffPlayArea.classList.add("hidden");
+        el.fffResultArea.classList.remove("hidden");
+        el.fffResultArea.innerHTML = `
+          <div style="text-align:center;">
+            <h2 style="color:var(--gold);font-size:1.2rem;margin-bottom:4px;">${headline}</h2>
+            <p style="font-size:0.88rem;color:var(--text);">${subText}</p>
+          </div>
+          <div class="fff-solution-list">
+            <div class="section-label" style="margin-bottom:2px;">Helyes sorrend (${q.order}):</div>
+            ${solHtml}
+          </div>
+          ${q.exp ? `<div class="modal-note" style="margin-bottom:0;">💡 ${escapeHtml(q.exp)}</div>` : ""}
+          <div>
+            <div class="section-label" style="margin-bottom:6px;">8 fős stúdió ranglista:</div>
+            <div class="fff-board">${boardHtml}</div>
+          </div>
+          <div class="modal-actions">
+            ${iWon ? `<button class="btn-primary" id="fffGoChairBtn">💎 Irány a szék! (Játék)</button>` : ""}
+            <button class="${iWon ? "btn-secondary" : "btn-primary"}" onclick="startFffRound()">⚡ Következő sorkérdés</button>
+            <button class="btn-secondary" onclick="goHomeFromModal()">🏠 Menü</button>
+          </div>
+        `;
+
+        const chairBtn = document.getElementById("fffGoChairBtn");
+        if (chairBtn) chairBtn.onclick = () => startMillionaireGame(null);
+      };
+
+      // ================= MODAL & ESEMÉNYEK =================
       function openModal(html) {
         el.ladderPanel.classList.remove("mobile-open");
         el.modalContent.innerHTML = html;
@@ -1274,24 +2450,33 @@
         el.modalBackdrop.classList.remove("open");
       }
       window.closeModal = closeModal;
+      window.goHomeFromModal = () => switchView("home");
+
+      el.profAdultBtn.onclick = () => setProfile("adult");
+      el.profJuniorBtn.onclick = () => setProfile("junior");
+      document.getElementById("clearTopicsBtn").onclick = () => { selectedTopics.clear(); updateHomeUI(); };
+      document.getElementById("startFullBtn").onclick = () => startMillionaireGame(null);
+      el.startThematicBtn.onclick = () => { if (selectedTopics.size > 0) startMillionaireGame(selectedTopics); };
+      document.getElementById("startFffBtn").onclick = startFffRound;
+
+      document.getElementById("brandHomeBtn").onclick = () => switchView("home");
+      el.homeNavBtn.onclick = () => switchView("home");
 
       el.soundBtn.onclick = () => {
         soundOn = !soundOn;
         el.soundBtn.textContent = soundOn ? "🔊" : "🔇";
       };
 
-      document.getElementById("ladderToggleBtn").onclick = () => {
-        el.ladderPanel.classList.toggle("mobile-open");
+      el.ladderToggleBtn.onclick = () => el.ladderPanel.classList.toggle("mobile-open");
+      document.getElementById("ladderCloseBtn").onclick = () => el.ladderPanel.classList.remove("mobile-open");
+
+      el.restartTopBtn.onclick = () => {
+        if (el.fffView.classList.contains("active")) startFffRound();
+        else startMillionaireGame(gameState.activeTopics);
       };
 
-      document.getElementById("ladderCloseBtn").onclick = () => {
-        el.ladderPanel.classList.remove("mobile-open");
-      };
-
-      document.getElementById("restartTopBtn").onclick = initGame;
-
-      // Azonnal kirajzolja az alap játékot, majd a háttérben betölti a Google Táblázatot
-      loadQuestionBank();
+      updateHomeUI();
+      loadAllBanks();
     })();
   </script>
 </body>
