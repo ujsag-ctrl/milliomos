@@ -2,7 +2,7 @@
 <html lang="hu">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Legyen Ön is milliomos! – Gyakorló</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -21,6 +21,11 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: radial-gradient(circle at top, #14276e 0%, var(--bg-dark) 70%);
@@ -35,16 +40,17 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
-      background: rgba(6, 11, 36, 0.88);
+      background: rgba(6, 11, 36, 0.9);
       border-bottom: 1px solid rgba(59, 110, 245, 0.35);
       gap: 8px;
-      flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
     .brand-wrap {
       display: flex;
       flex-direction: column;
       gap: 2px;
+      min-width: 0;
     }
 
     .brand {
@@ -52,17 +58,22 @@
       font-size: 1rem;
       letter-spacing: 0.4px;
       color: var(--gold);
+      white-space: nowrap;
     }
 
     .db-status {
       font-size: 0.72rem;
       color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -74,6 +85,7 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .icon-btn:active { transform: scale(0.96); }
@@ -87,6 +99,7 @@
       margin: 0 auto;
       gap: 20px;
       padding: 16px;
+      min-height: 0;
     }
 
     .main-stage {
@@ -94,6 +107,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      min-height: 0;
     }
 
     .status-strip {
@@ -105,6 +119,7 @@
       border-radius: 14px;
       padding: 10px 14px;
       font-size: 0.9rem;
+      flex-shrink: 0;
     }
 
     .status-prize {
@@ -115,8 +130,9 @@
 
     .lifelines {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .lifeline-btn {
@@ -124,12 +140,17 @@
       border: 1.5px solid var(--border);
       color: var(--text);
       border-radius: 999px;
-      padding: 10px 6px;
-      font-size: 0.82rem;
+      padding: 10px 8px;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       transition: 0.15s;
       text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 0;
     }
 
     .lifeline-btn:hover:not(:disabled) {
@@ -147,13 +168,20 @@
       background: linear-gradient(180deg, #13256e 0%, #0b1645 100%);
       border: 2px solid var(--border);
       border-radius: 20px;
-      padding: 24px 20px;
+      padding: 22px 20px;
       text-align: center;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-      min-height: 130px;
+      min-height: 120px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .question-inner {
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
       gap: 8px;
     }
 
@@ -166,9 +194,9 @@
     }
 
     .question-text {
-      font-size: clamp(1.08rem, 2.5vw, 1.38rem);
+      font-size: clamp(1.05rem, 2.4vw, 1.35rem);
       font-weight: 700;
-      line-height: 1.4;
+      line-height: 1.38;
     }
 
     .explanation-box {
@@ -176,10 +204,11 @@
       background: rgba(30, 168, 92, 0.16);
       border: 1px solid rgba(30, 168, 92, 0.6);
       border-radius: 14px;
-      padding: 12px 16px;
-      font-size: 0.92rem;
-      line-height: 1.45;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      line-height: 1.4;
       color: #dfffea;
+      flex-shrink: 0;
     }
 
     .explanation-box.visible { display: block; }
@@ -188,6 +217,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
+      flex-shrink: 0;
     }
 
     .answer-btn {
@@ -198,17 +228,18 @@
       border: 2px solid var(--border);
       color: var(--text);
       border-radius: 16px;
-      padding: 15px 16px;
+      padding: 14px 16px;
       font-size: 1rem;
       font-weight: 600;
+      line-height: 1.3;
       text-align: left;
       cursor: pointer;
       transition: 0.15s;
-      min-height: 60px;
+      min-height: 58px;
     }
 
     .answer-btn:hover:not(:disabled) { border-color: var(--gold); }
-    .answer-btn .letter { color: var(--gold); font-weight: 800; min-width: 24px; }
+    .answer-btn .letter { color: var(--gold); font-weight: 800; min-width: 22px; flex-shrink: 0; }
 
     .answer-btn.selected {
       background: linear-gradient(180deg, #f39c12, #c87408);
@@ -237,13 +268,13 @@
       display: flex;
       gap: 10px;
       justify-content: space-between;
-      flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
     .btn-primary, .btn-secondary {
       flex: 1;
-      min-width: 140px;
-      padding: 14px 18px;
+      min-width: 0;
+      padding: 14px 16px;
       border-radius: 14px;
       font-size: 1rem;
       font-weight: 800;
@@ -265,8 +296,9 @@
     }
     .btn-secondary:disabled { opacity: 0.3; cursor: not-allowed; }
 
+    /* Nyereménylétra */
     .ladder-panel {
-      background: rgba(9, 17, 54, 0.92);
+      background: rgba(9, 17, 54, 0.96);
       border: 1.5px solid rgba(59, 110, 245, 0.45);
       border-radius: 18px;
       padding: 14px;
@@ -276,14 +308,21 @@
       gap: 4px;
     }
 
+    .ladder-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
     .ladder-title {
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 1px;
       color: var(--muted);
-      text-align: center;
-      margin-bottom: 6px;
       font-weight: 700;
+      flex: 1;
+      text-align: center;
     }
 
     .ladder-row {
@@ -304,15 +343,23 @@
       font-weight: 800;
     }
 
+    /* Modalok – mobilra és iOS Safari-ra optimalizálva */
     .modal-backdrop {
       position: fixed;
-      inset: 0;
-      background: rgba(3, 6, 20, 0.82);
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(3, 6, 20, 0.86);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 50;
+      padding: 14px;
+      z-index: 9999;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .modal-backdrop.open { display: flex; }
@@ -321,31 +368,100 @@
       background: #0f1d5c;
       border: 2px solid var(--gold);
       border-radius: 20px;
-      padding: 24px 20px;
-      max-width: 440px;
+      padding: 20px 18px;
+      max-width: 460px;
       width: 100%;
+      max-height: 92dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       text-align: center;
-      box-shadow: 0 18px 50px rgba(0,0,0,0.6);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.65);
     }
 
-    .modal-card h2 { color: var(--gold); margin-bottom: 10px; font-size: 1.3rem; }
-    .modal-card p { color: var(--text); line-height: 1.5; margin-bottom: 16px; }
+    .modal-card h2 { color: var(--gold); margin-bottom: 10px; font-size: 1.25rem; }
+    .modal-card p { color: var(--text); line-height: 1.45; margin-bottom: 14px; font-size: 0.94rem; }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .modal-actions .btn-primary,
+    .modal-actions .btn-secondary {
+      flex: 1 1 120px;
+      padding: 12px 10px;
+      font-size: 0.9rem;
+    }
+
     .modal-note {
       background: rgba(255,255,255,0.08);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: #dbe6ff;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       text-align: left;
+      line-height: 1.4;
+    }
+
+    .phone-preview {
+      background: rgba(6, 11, 36, 0.6);
+      border: 1px solid rgba(59, 110, 245, 0.4);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: left;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+
+    .phone-preview-q {
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .phone-preview-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 8px;
+      color: var(--muted);
+    }
+
+    .phone-advice-box {
+      display: none;
+      background: rgba(245, 185, 66, 0.14);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0 12px;
+      text-align: left;
+      font-size: 0.9rem;
+      line-height: 1.42;
+      color: #fff6de;
+    }
+
+    .phone-advice-box.visible { display: block; }
+
+    .phone-advice-pick {
+      display: inline-block;
+      margin-top: 6px;
+      background: var(--gold);
+      color: #0b1126;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
     }
 
     .chart {
       display: flex;
       align-items: flex-end;
       justify-content: space-around;
-      height: 160px;
-      margin: 18px 0;
+      height: 150px;
+      margin: 14px 0;
       padding: 10px;
       background: rgba(0,0,0,0.25);
       border-radius: 12px;
@@ -358,7 +474,7 @@
       justify-content: flex-end;
       height: 100%;
       width: 52px;
-      gap: 6px;
+      gap: 5px;
     }
 
     .bar-fill {
@@ -369,40 +485,149 @@
     }
 
     .timer-big {
-      font-size: 3.4rem;
+      font-size: 2.8rem;
       font-weight: 900;
       color: var(--gold);
-      margin: 12px 0;
+      margin: 6px 0;
       font-variant-numeric: tabular-nums;
+      line-height: 1;
     }
 
     .mobile-only { display: none; }
 
+    /* ================= MOBIL OPTIMALIZÁLÁS (GÖRGETÉS NÉLKÜLI NÉZET) ================= */
     @media (max-width: 860px) {
-      .layout { grid-template-columns: 1fr; padding: 12px; }
-      .answers-grid { grid-template-columns: 1fr; }
+      header {
+        padding: 7px 10px;
+      }
+
+      .brand { font-size: 0.86rem; }
+      .db-status { font-size: 0.66rem; max-width: 155px; }
+
+      .icon-btn {
+        padding: 5px 8px;
+        font-size: 0.74rem;
+      }
+
+      .layout {
+        display: flex;
+        flex-direction: column;
+        padding: 7px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+        gap: 0;
+      }
+
+      .main-stage {
+        flex: 1;
+        gap: 7px;
+        justify-content: space-between;
+      }
+
+      .status-strip {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        border-radius: 10px;
+      }
+
+      .status-prize { font-size: 0.92rem; }
+
+      .lifelines {
+        gap: 6px;
+      }
+
+      .lifeline-btn {
+        flex-direction: column;
+        gap: 1px;
+        padding: 6px 4px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        line-height: 1.15;
+      }
+
+      .ll-icon { font-size: 0.95rem; }
+
+      .question-box {
+        padding: 10px 12px;
+        min-height: 0;
+        flex: 1 1 auto;
+        max-height: 28dvh;
+        border-radius: 14px;
+      }
+
+      .question-inner { gap: 4px; }
+      .topic-tag { font-size: 0.66rem; }
+      .question-text {
+        font-size: clamp(0.88rem, 3.6vw, 1.06rem);
+        line-height: 1.28;
+      }
+
+      .explanation-box {
+        padding: 7px 10px;
+        font-size: 0.78rem;
+        line-height: 1.28;
+        border-radius: 10px;
+      }
+
+      .answers-grid {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .answer-btn {
+        min-height: 44px;
+        padding: 8px 11px;
+        font-size: 0.88rem;
+        line-height: 1.22;
+        border-radius: 12px;
+        gap: 8px;
+      }
+
+      .controls-bar { gap: 8px; }
+
+      .btn-primary, .btn-secondary {
+        padding: 11px 10px;
+        font-size: 0.9rem;
+        border-radius: 12px;
+      }
+
       .ladder-panel {
         display: none;
         position: fixed;
-        inset: 68px 12px 12px 12px;
-        z-index: 40;
+        top: 56px;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        z-index: 5000;
         overflow-y: auto;
+        justify-content: flex-start;
       }
+
       .ladder-panel.mobile-open { display: flex; }
       .mobile-only { display: inline-block; }
+      .phone-preview-opts { grid-template-columns: 1fr; }
+    }
+
+    /* Extra kompakt mód kisebb magasságú telefonokra (pl. iPhone SE) */
+    @media (max-width: 860px) and (max-height: 700px) {
+      .main-stage { gap: 5px; }
+      .question-box { padding: 8px 10px; max-height: 25dvh; }
+      .question-text { font-size: 0.86rem; line-height: 1.24; }
+      .answers-grid { gap: 5px; }
+      .answer-btn { min-height: 39px; padding: 6px 10px; font-size: 0.84rem; }
+      .btn-primary, .btn-secondary { padding: 9px 10px; font-size: 0.86rem; }
+      .lifeline-btn { padding: 5px 2px; font-size: 0.7rem; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="brand-wrap">
-      <div class="brand">💎 MILLIOMOS GYAKORLÓ</div>
+      <div class="brand">💎 MILLIOMOS</div>
       <div class="db-status" id="dbStatus">Kérdések betöltése...</div>
     </div>
     <div class="header-actions">
-      <button class="icon-btn" id="soundBtn">🔊 Hang</button>
+      <button class="icon-btn" id="soundBtn">🔊</button>
       <button class="icon-btn mobile-only" id="ladderToggleBtn">📊 Létra</button>
-      <button class="icon-btn" id="restartTopBtn">🔄 Új játék</button>
+      <button class="icon-btn" id="restartTopBtn">🔄 Új</button>
     </div>
   </header>
 
@@ -414,15 +639,22 @@
       </div>
 
       <div class="lifelines">
-        <button class="lifeline-btn" id="llFifty">50 : 50</button>
-        <button class="lifeline-btn" id="llAudience">👥 Közönség</button>
-        <button class="lifeline-btn" id="llPhone">📞 Telefon</button>
-        <button class="lifeline-btn" id="llSwap">🔀 Csere</button>
+        <button class="lifeline-btn" id="llFifty">
+          <span class="ll-icon">⚖️</span><span>50:50</span>
+        </button>
+        <button class="lifeline-btn" id="llAudience">
+          <span class="ll-icon">👥</span><span>Közönség</span>
+        </button>
+        <button class="lifeline-btn" id="llPhone">
+          <span class="ll-icon">📞</span><span>Telefon</span>
+        </button>
       </div>
 
       <div class="question-box">
-        <div class="topic-tag" id="topicLabel">Általános</div>
-        <div class="question-text" id="questionText">Kérdésbank betöltése...</div>
+        <div class="question-inner">
+          <div class="topic-tag" id="topicLabel">Általános</div>
+          <div class="question-text" id="questionText">Kérdésbank betöltése...</div>
+        </div>
       </div>
 
       <div class="explanation-box" id="explanationBox"></div>
@@ -436,7 +668,10 @@
     </section>
 
     <aside class="ladder-panel" id="ladderPanel">
-      <div class="ladder-title">Nyereménylétra</div>
+      <div class="ladder-header">
+        <div class="ladder-title">Nyereménylétra</div>
+        <button class="icon-btn mobile-only" id="ladderCloseBtn">✕</button>
+      </div>
       <div id="ladderList"></div>
     </aside>
   </main>
@@ -446,11 +681,7 @@
   </div>
 
   <script>
-    // =========================================================================
-    // IDE ILLESZD BE A GOOGLE TÁBLÁZATOD KÖZZÉTETT CSV LINKJÉT AZ IDÉZŐJELEK KÖZÉ!
-    // Példa: const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/.../pub?output=csv";
-    // =========================================================================
-    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDBH3zdjA9NE2KBtDXNVf_EA-MrsQPzH0kCmd7B0Fmn8zQrcdnTDQkgPXGMeAxls7vwhBu-fUCYoho/pubhtml";
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDBH3zdjA9NE2KBtDXNVf_EA-MrsQPzH0kCmd7B0Fmn8zQrcdnTDQkgPXGMeAxls7vwhBu-fUCYoho/pub?gid=0&single=true&output=csv";
 
     const PRIZES = [
       "20 000 Ft", "50 000 Ft", "100 000 Ft", "200 000 Ft", "250 000 Ft",
@@ -459,8 +690,8 @@
     ];
     const SAFE_LEVELS = [4, 9];
     const LETTERS = ["A", "B", "C", "D"];
+    const FRIEND_NAMES = ["Péter", "Anna", "Gábor", "Zsuzsi", "Tamás", "Eszter"];
 
-    // Beépített vésztartalék kérdések (ha még nincs bekötve a Google Táblázat)
     const FALLBACK_QUESTIONS = [
       { id: "fb1", level: 1, topic: "Földrajz", q: "Melyik folyó szeli ketté Budapestet?", a: ["Tisza", "Duna", "Dráva", "Rába"], c: 1, exp: "A Duna választja el Budát és Pestet." },
       { id: "fb2", level: 2, topic: "Irodalom", q: "Ki írta A Pál utcai fiúk című regényt?", a: ["Móricz Zsigmond", "Molnár Ferenc", "Gárdonyi Géza", "Jókai Mór"], c: 1, exp: "Molnár Ferenc 1906-ban publikálta ifjúsági regényét." },
@@ -476,8 +707,7 @@
       { id: "fb12", level: 12, topic: "Földrajz", q: "Melyik skandináv ország zászlajában NEM szerepel a piros szín?", a: ["Svédország", "Norvégia", "Dánia", "Izland"], c: 0, exp: "A svéd zászló kék alapon sárga skandináv keresztet ábrázol." },
       { id: "fb13", level: 13, topic: "Tudomány", q: "Melyik magyar tudós kapott 1937-ben orvosi-élettani Nobel-díjat?", a: ["Békésy György", "Szent-Györgyi Albert", "Gábor Dénes", "Karikó Katalin"], c: 1, exp: "A C-vitaminnal és a biológiai égéssel kapcsolatos felfedezéseiért." },
       { id: "fb14", level: 14, topic: "Történelem", q: "Melyik afrikai ország őrizte meg függetlenségét a gyarmatosítás során (a rövid olasz megszállást kivéve)?", a: ["Kenya", "Nigéria", "Etiópia", "Szenegál"], c: 2, exp: "Az 1896-os aduai csatában legyőzték az olasz sereget." },
-      { id: "fb15", level: 15, topic: "Csillagászat", q: "Melyik csillagkép legfényesebb csillaga a Rigel?", a: ["Nagy Medve", "Orion", "Skorpió", "Hattyú"], c: 1, exp: "A Rigel az Orion csillagkép kék szuperóriása." },
-      { id: "fb16", level: 5, topic: "Biológia", q: "Körülbelül hány csontból áll egy felnőtt ember csontváza?", a: ["106", "206", "306", "406"], c: 1, exp: "A csecsemőknek kb. 270 csontjuk van, amelyek felnőttkorra 206-ra forrnak össze." }
+      { id: "fb15", level: 15, topic: "Csillagászat", q: "Melyik csillagkép legfényesebb csillaga a Rigel?", a: ["Nagy Medve", "Orion", "Skorpió", "Hattyú"], c: 1, exp: "A Rigel az Orion csillagkép kék szuperóriása." }
     ];
 
     let questionBank = [...FALLBACK_QUESTIONS];
@@ -487,6 +717,7 @@
     let audioCtx = null;
     let state = {};
     let phoneTimerId = null;
+    let phoneAdviceTimeoutId = null;
 
     const el = {
       dbStatus: document.getElementById("dbStatus"),
@@ -505,7 +736,6 @@
       llFifty: document.getElementById("llFifty"),
       llAudience: document.getElementById("llAudience"),
       llPhone: document.getElementById("llPhone"),
-      llSwap: document.getElementById("llSwap"),
       soundBtn: document.getElementById("soundBtn")
     };
 
@@ -517,7 +747,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Google Táblázat link automatikus átalakítása CSV-re
     function normalizeSheetUrl(rawUrl) {
       const url = (rawUrl || "").trim();
       if (!url) return "";
@@ -534,7 +763,6 @@
       return url;
     }
 
-    // CSV feldolgozó (kezeli az idézőjeleket, vesszőket és sortöréseket is)
     function parseCSV(text) {
       const rows = [];
       let row = [];
@@ -589,29 +817,14 @@
     async function loadQuestionBank() {
       const csvUrl = normalizeSheetUrl(SHEET_CSV_URL);
       if (!csvUrl) {
-        el.dbStatus.textContent = `📦 Alap kérdésbank (${FALLBACK_QUESTIONS.length} db)`;
+        el.dbStatus.textContent = `📦 Alap bank (${FALLBACK_QUESTIONS.length} db)`;
         initGame();
         return;
       }
 
       try {
         const sep = csvUrl.includes("?") ? "&" : "?";
-        const res = await fetch(`${csvUrl}${sep}_t=${Date.now()}`);
-        if (!res.ok) throw new Error("HTTP hiba");
-        const csvText = await res.text();
-        const rows = parseCSV(csvText);
-
-        // Elvárt oszlopok: Szint | Témakör | Kérdés | A | B | C | D | Helyes | Magyarázat
-        const loaded = [];
-        for (let i = 1; i < rows.length; i++) {
-          const r = rows[i];
-          if (!r || r.length < 8) continue;
-          const level = parseInt(r[0], 10);
-          const correct = parseCorrectIndex(r[7]);
-          if (isNaN(level) || level < 1 || level > 15 || !r[2] || correct === -1) continue;
-
-          loaded.push({
-            id: `gs_${level}_${i}_${r[2].slice(0, 18)}`,
+        const res = await fetch(`${csvUrl}${sep}_t=${Date.now()}`); if (!res.ok) throw new Error("HTTP hiba"); const csvText = await res.text(); const rows = parseCSV(csvText);  const loaded = []; for (let i = 1; i < rows.length; i++) { const r = rows[i]; if (!r \vert{}\vert{} r.length < 8) continue; const level = parseInt(r[0], 10); const correct = parseCorrectIndex(r[7]); if (isNaN(level) \vert{}\vert{} level < 1 \vert{}\vert{} level > 15 \vert{}\vert{} !r[2] \vert{}\vert{} correct === -1) continue;  loaded.push({ id: `gs_${level}_${i}_${r[2].slice(0, 18)}`,
             level,
             topic: r[1] || "Általános",
             q: r[2],
@@ -630,7 +843,7 @@
       } catch (err) {
         console.warn("Google Táblázat betöltési hiba:", err);
         questionBank = [...FALLBACK_QUESTIONS];
-        el.dbStatus.textContent = `⚠️ Táblázat hiba – alap bank (${FALLBACK_QUESTIONS.length} db)`;
+        el.dbStatus.textContent = `⚠️ Alap bank (${FALLBACK_QUESTIONS.length} db)`;
       }
 
       initGame();
@@ -643,7 +856,6 @@
     function pickQuestionForLevel(targetLevel, excludeId = null) {
       let pool = questionBank.filter(q => q.level === targetLevel && q.id !== excludeId);
       if (pool.length === 0) {
-        // Ha az adott szinten nincs több kérdés, legközelebbi szintet keresünk
         pool = questionBank
           .filter(q => q.id !== excludeId)
           .sort((a, b) => Math.abs(a.level - targetLevel) - Math.abs(b.level - targetLevel))
@@ -652,7 +864,6 @@
 
       let unseen = pool.filter(q => !seenIds.has(q.id));
       if (unseen.length === 0) {
-        // Ha minden kérdést látott már ezen a szinten, alaphelyzetbe állítjuk ezt a szintet
         pool.forEach(q => seenIds.delete(q.id));
         unseen = pool;
       }
@@ -667,17 +878,20 @@
 
     function playTone(freq, duration, type = "sine", vol = 0.12) {
       if (!soundOn) return;
-      if (!audioCtx) audioCtx = new AudioCtx();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
     }
 
     function playCorrectSound() {
@@ -691,8 +905,15 @@
       setTimeout(() => playTone(165, 0.45, "sawtooth", 0.1), 220);
     }
 
-    function initGame() {
+    function clearPhoneTimers() {
       clearInterval(phoneTimerId);
+      clearTimeout(phoneAdviceTimeoutId);
+      phoneTimerId = null;
+      phoneAdviceTimeoutId = null;
+    }
+
+    function initGame() {
+      clearPhoneTimers();
       state = {
         level: 0,
         selected: null,
@@ -700,10 +921,11 @@
         waitingNext: false,
         gameOver: false,
         hiddenOptions: new Set(),
-        lifelines: { fifty: true, audience: true, phone: true, swap: true },
+        lifelines: { fifty: true, audience: true, phone: true },
         currentQ: null
       };
       closeModal();
+      el.ladderPanel.classList.remove("mobile-open");
       loadLevel(0);
     }
 
@@ -721,13 +943,7 @@
       const q = state.currentQ;
       if (!q) return;
 
-      el.levelLabel.textContent = `${state.level + 1}. kérdés / 15`;
-      el.currentPrizeLabel.textContent = PRIZES[state.level];
-      el.topicLabel.textContent = q.topic;
-      el.questionText.textContent = q.q;
-
-      if (state.waitingNext && q.exp) {
-        el.explanationBox.textContent = `💡 ${q.exp}`;
+      el.levelLabel.textContent = `${state.level + 1}. kérdés / 15`; el.currentPrizeLabel.textContent = PRIZES[state.level]; el.topicLabel.textContent = q.topic; el.questionText.textContent = q.q;  if (state.waitingNext && q.exp) { el.explanationBox.textContent = `💡 ${q.exp}`;
         el.explanationBox.classList.add("visible");
       } else {
         el.explanationBox.classList.remove("visible");
@@ -762,7 +978,6 @@
       el.llFifty.disabled = !state.lifelines.fifty || llDisabled;
       el.llAudience.disabled = !state.lifelines.audience || llDisabled;
       el.llPhone.disabled = !state.lifelines.phone || llDisabled;
-      el.llSwap.disabled = !state.lifelines.swap || llDisabled;
 
       el.ladderList.innerHTML = "";
       for (let i = PRIZES.length - 1; i >= 0; i--) {
@@ -804,170 +1019,4 @@
             render();
             openModal(`
               <h2>🏆 FŐNYEREMÉNY!</h2>
-              <p>Gratulálunk! Mind a 15 kérdésre helyesen válaszoltál, a nyereményed <strong>${PRIZES[14]}</strong>!</p>
-              ${q.exp ? `<div class="modal-note">💡 ${escapeHtml(q.exp)}</div>` : ""}
-              <button class="btn-primary" onclick="initGame()">Új játék indítása</button>
-            `);
-          } else {
-            state.waitingNext = true;
-            state.locked = false;
-            render();
-          }
-        } else {
-          playWrongSound();
-          state.gameOver = true;
-          render();
-          const guaranteed = state.level >= 10 ? PRIZES[9] : state.level >= 5 ? PRIZES[4] : "0 Ft";
-          setTimeout(() => {
-            openModal(`
-              <h2>Sajnos nem ez a helyes válasz</h2>
-              <p>A helyes válasz: <strong>${LETTERS[q.c]}: ${escapeHtml(q.a[q.c])}</strong>.<br><br>
-              Elért biztos nyeremény: <strong>${guaranteed}</strong></p>
-              ${q.exp ? `<div class="modal-note">💡 ${escapeHtml(q.exp)}</div>` : ""}
-              <button class="btn-primary" onclick="initGame()">Próbáljuk újra!</button>
-            `);
-          }, 800);
-        }
-      }, 900);
-    };
-
-    el.walkBtn.onclick = () => {
-      const won = PRIZES[state.level - 1];
-      openModal(`
-        <h2>🛑 Biztosan megállsz?</h2>
-        <p>Ha most megállsz, biztosan elviszed az eddig megszerzett <strong>${won}</strong> összeget.</p>
-        <div style="display:flex; gap:10px;">
-          <button class="btn-secondary" onclick="closeModal()">Folytatom</button>
-          <button class="btn-primary" onclick="confirmWalk('${won}')">Megállok!</button>
-        </div>
-      `);
-    };
-
-    window.confirmWalk = (won) => {
-      state.gameOver = true;
-      const q = state.currentQ;
-      playCorrectSound();
-      render();
-      openModal(`
-        <h2>👏 Szép játék!</h2>
-        <p>Megálltál a ${state.level + 1}. kérdésnél, a nyereményed: <strong>${won}</strong>.<br>
-        A helyes válasz: <strong>${LETTERS[q.c]}: ${escapeHtml(q.a[q.c])}</strong>.</p>
-        ${q.exp ? `<div class="modal-note">💡 ${escapeHtml(q.exp)}</div>` : ""}
-        <button class="btn-primary" onclick="initGame()">Új játék</button>
-      `);
-    };
-
-    el.llFifty.onclick = () => {
-      state.lifelines.fifty = false;
-      const wrongs = [0, 1, 2, 3].filter(i => i !== state.currentQ.c);
-      wrongs.sort(() => Math.random() - 0.5);
-      state.hiddenOptions.add(wrongs[0]);
-      state.hiddenOptions.add(wrongs[1]);
-      if (state.hiddenOptions.has(state.selected)) state.selected = null;
-      playTone(440, 0.15);
-      render();
-    };
-
-    el.llAudience.onclick = () => {
-      state.lifelines.audience = false;
-      const activeIdx = [0, 1, 2, 3].filter(i => !state.hiddenOptions.has(i));
-      const baseCorrect = state.level < 5 ? 72 : state.level < 10 ? 54 : 36;
-      let correctPct = Math.min(90, Math.max(25, baseCorrect + Math.floor(Math.random() * 17 - 8)));
-      let remaining = 100 - correctPct;
-      const pcts = { 0: 0, 1: 0, 2: 0, 3: 0 };
-      pcts[state.currentQ.c] = correctPct;
-
-      const others = activeIdx.filter(i => i !== state.currentQ.c);
-      others.forEach((idx, pos) => {
-        if (pos === others.length - 1) {
-          pcts[idx] = remaining;
-        } else {
-          const share = Math.floor(Math.random() * (remaining + 1));
-          pcts[idx] = share;
-          remaining -= share;
-        }
-      });
-
-      const barsHtml = activeIdx.map(i => `
-        <div class="bar-col">
-          <div style="font-size:0.85rem;font-weight:700">${pcts[i]}%</div>
-          <div class="bar-fill" style="height:${Math.max(8, pcts[i])}%"></div>
-          <div style="font-weight:800;color:var(--gold)">${LETTERS[i]}</div>
-        </div>
-      `).join("");
-
-      playTone(500, 0.18);
-      render();
-      openModal(`
-        <h2>👥 A közönség szavazata</h2>
-        <div class="chart">${barsHtml}</div>
-        <button class="btn-primary" onclick="closeModal()">Bezárás</button>
-      `);
-    };
-
-    el.llPhone.onclick = () => {
-      state.lifelines.phone = false;
-      render();
-      let sec = 30;
-      openModal(`
-        <h2>📞 Telefonos segítség</h2>
-        <p>Gyakorold a kérdés gyors, érthető felolvasását!</p>
-        <div class="timer-big" id="phoneTimerDisplay">30</div>
-        <div style="display:flex; gap:10px;">
-          <button class="btn-primary" id="startPhoneBtn">Indítás (30 mp)</button>
-          <button class="btn-secondary" onclick="stopPhoneAndClose()">Bezárás</button>
-        </div>
-      `);
-
-      document.getElementById("startPhoneBtn").onclick = (e) => {
-        e.target.disabled = true;
-        playTone(600, 0.12);
-        phoneTimerId = setInterval(() => {
-          sec--;
-          const disp = document.getElementById("phoneTimerDisplay");
-          if (disp) disp.textContent = sec;
-          if (sec <= 5 && sec > 0) playTone(440, 0.08);
-          if (sec <= 0) {
-            clearInterval(phoneTimerId);
-            playWrongSound();
-          }
-        }, 1000);
-      };
-    };
-
-    window.stopPhoneAndClose = () => {
-      clearInterval(phoneTimerId);
-      closeModal();
-    };
-
-    el.llSwap.onclick = () => {
-      state.lifelines.swap = false;
-      state.currentQ = pickQuestionForLevel(state.level + 1, state.currentQ.id);
-      state.selected = null;
-      state.hiddenOptions = new Set();
-      playTone(580, 0.15);
-      render();
-    };
-
-    function openModal(html) {
-      el.modalContent.innerHTML = html;
-      el.modalBackdrop.classList.add("open");
-    }
-
-    window.closeModal = () => el.modalBackdrop.classList.remove("open");
-
-    el.soundBtn.onclick = () => {
-      soundOn = !soundOn;
-      el.soundBtn.textContent = soundOn ? "🔊 Hang" : "🔇 Néma";
-    };
-
-    document.getElementById("ladderToggleBtn").onclick = () => {
-      el.ladderPanel.classList.toggle("mobile-open");
-    };
-
-    document.getElementById("restartTopBtn").onclick = initGame;
-
-    loadQuestionBank();
-  </script>
-</body>
-</html>
+              <p>Gratulálunk! Mind a 15 kérdésre helyesen válaszoltál, a nyereményed <strong>${PRIZES[14]}</strong>!</p>${q
